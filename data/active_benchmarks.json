@@ -1,0 +1,12 @@
+{
+  "datasets": [
+    "adult",
+    "german_credit",
+    "loan_scm"
+  ],
+  "reserved": {
+    "adult": 40,
+    "german_credit": 36,
+    "loan_scm": 40
+  }
+}
