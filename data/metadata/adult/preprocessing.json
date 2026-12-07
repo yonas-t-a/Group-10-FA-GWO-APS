@@ -1,0 +1,629 @@
+{
+  "raw_predictor_count": 14,
+  "model_input_columns": [
+    "age",
+    "workclass",
+    "education_num",
+    "marital_status",
+    "occupation",
+    "relationship",
+    "race",
+    "sex",
+    "capital_gain",
+    "capital_loss",
+    "hours_per_week",
+    "native_country"
+  ],
+  "processed_dimensions": {
+    "rows": 48842,
+    "predictors": 88
+  },
+  "encoded_columns": [
+    "age",
+    "education_num",
+    "capital_gain",
+    "capital_loss",
+    "hours_per_week",
+    "workclass_Federal-gov",
+    "workclass_Local-gov",
+    "workclass_Never-worked",
+    "workclass_Private",
+    "workclass_Self-emp-inc",
+    "workclass_Self-emp-not-inc",
+    "workclass_State-gov",
+    "workclass_Without-pay",
+    "marital_status_Divorced",
+    "marital_status_Married-AF-spouse",
+    "marital_status_Married-civ-spouse",
+    "marital_status_Married-spouse-absent",
+    "marital_status_Never-married",
+    "marital_status_Separated",
+    "marital_status_Widowed",
+    "occupation_Adm-clerical",
+    "occupation_Armed-Forces",
+    "occupation_Craft-repair",
+    "occupation_Exec-managerial",
+    "occupation_Farming-fishing",
+    "occupation_Handlers-cleaners",
+    "occupation_Machine-op-inspct",
+    "occupation_Other-service",
+    "occupation_Priv-house-serv",
+    "occupation_Prof-specialty",
+    "occupation_Protective-serv",
+    "occupation_Sales",
+    "occupation_Tech-support",
+    "occupation_Transport-moving",
+    "relationship_Husband",
+    "relationship_Not-in-family",
+    "relationship_Other-relative",
+    "relationship_Own-child",
+    "relationship_Unmarried",
+    "relationship_Wife",
+    "race_Amer-Indian-Eskimo",
+    "race_Asian-Pac-Islander",
+    "race_Black",
+    "race_Other",
+    "race_White",
+    "sex_Female",
+    "sex_Male",
+    "native_country_Cambodia",
+    "native_country_Canada",
+    "native_country_China",
+    "native_country_Columbia",
+    "native_country_Cuba",
+    "native_country_Dominican-Republic",
+    "native_country_Ecuador",
+    "native_country_El-Salvador",
+    "native_country_England",
+    "native_country_France",
+    "native_country_Germany",
+    "native_country_Greece",
+    "native_country_Guatemala",
+    "native_country_Haiti",
+    "native_country_Holand-Netherlands",
+    "native_country_Honduras",
+    "native_country_Hong",
+    "native_country_Hungary",
+    "native_country_India",
+    "native_country_Iran",
+    "native_country_Ireland",
+    "native_country_Italy",
+    "native_country_Jamaica",
+    "native_country_Japan",
+    "native_country_Laos",
+    "native_country_Mexico",
+    "native_country_Nicaragua",
+    "native_country_Outlying-US(Guam-USVI-etc)",
+    "native_country_Peru",
+    "native_country_Philippines",
+    "native_country_Poland",
+    "native_country_Portugal",
+    "native_country_Puerto-Rico",
+    "native_country_Scotland",
+    "native_country_South",
+    "native_country_Taiwan",
+    "native_country_Thailand",
+    "native_country_Trinadad&Tobago",
+    "native_country_United-States",
+    "native_country_Vietnam",
+    "native_country_Yugoslavia"
+  ],
+  "original_missing_counts": {
+    "age": 0,
+    "workclass": 2799,
+    "fnlwgt": 0,
+    "education": 0,
+    "education_num": 0,
+    "marital_status": 0,
+    "occupation": 2809,
+    "relationship": 0,
+    "race": 0,
+    "sex": 0,
+    "capital_gain": 0,
+    "capital_loss": 0,
+    "hours_per_week": 0,
+    "native_country": 857
+  },
+  "duplicate_predictor_rows_beyond_first": 7403,
+  "held_out_rows_matching_training_predictors": {
+    "validation": 767,
+    "test": 2790
+  },
+  "split_target_counts": {
+    "test": {
+      "0": 12435,
+      "1": 3846
+    },
+    "train": {
+      "0": 21629,
+      "1": 6861
+    },
+    "validation": {
+      "0": 3091,
+      "1": 980
+    }
+  },
+  "protected_target_counts": {
+    "race": {
+      "Amer-Indian-Eskimo": {
+        "0": 415,
+        "1": 55
+      },
+      "Asian-Pac-Islander": {
+        "0": 1110,
+        "1": 409
+      },
+      "Black": {
+        "0": 4119,
+        "1": 566
+      },
+      "Other": {
+        "0": 356,
+        "1": 50
+      },
+      "White": {
+        "0": 31155,
+        "1": 10607
+      }
+    },
+    "sex": {
+      "Female": {
+        "0": 14423,
+        "1": 1769
+      },
+      "Male": {
+        "0": 22732,
+        "1": 9918
+      }
+    }
+  },
+  "numeric_statistics": {
+    "age": {
+      "count": 48842.0,
+      "mean": 38.643585,
+      "std": 13.71051,
+      "min": 17.0,
+      "25%": 28.0,
+      "50%": 37.0,
+      "75%": 48.0,
+      "max": 90.0
+    },
+    "education_num": {
+      "count": 48842.0,
+      "mean": 10.078089,
+      "std": 2.570973,
+      "min": 1.0,
+      "25%": 9.0,
+      "50%": 10.0,
+      "75%": 12.0,
+      "max": 16.0
+    },
+    "capital_gain": {
+      "count": 48842.0,
+      "mean": 1079.067626,
+      "std": 7452.019058,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "max": 99999.0
+    },
+    "capital_loss": {
+      "count": 48842.0,
+      "mean": 87.502314,
+      "std": 403.004552,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "max": 4356.0
+    },
+    "hours_per_week": {
+      "count": 48842.0,
+      "mean": 40.422382,
+      "std": 12.391444,
+      "min": 1.0,
+      "25%": 40.0,
+      "50%": 40.0,
+      "75%": 45.0,
+      "max": 99.0
+    }
+  },
+  "categorical_counts": {
+    "workclass": {
+      "Private": 33906,
+      "Self-emp-not-inc": 3862,
+      "Local-gov": 3136,
+      "State-gov": 1981,
+      "Self-emp-inc": 1695,
+      "Federal-gov": 1432,
+      "Without-pay": 21,
+      "Never-worked": 10
+    },
+    "marital_status": {
+      "Married-civ-spouse": 22379,
+      "Never-married": 16117,
+      "Divorced": 6633,
+      "Separated": 1530,
+      "Widowed": 1518,
+      "Married-spouse-absent": 628,
+      "Married-AF-spouse": 37
+    },
+    "occupation": {
+      "Prof-specialty": 6172,
+      "Craft-repair": 6112,
+      "Exec-managerial": 6086,
+      "Adm-clerical": 5611,
+      "Sales": 5504,
+      "Other-service": 4923,
+      "Machine-op-inspct": 3022,
+      "Transport-moving": 2355,
+      "Handlers-cleaners": 2072,
+      "Farming-fishing": 1490,
+      "Tech-support": 1446,
+      "Protective-serv": 983,
+      "Priv-house-serv": 242,
+      "Armed-Forces": 15
+    },
+    "relationship": {
+      "Husband": 19716,
+      "Not-in-family": 12583,
+      "Own-child": 7581,
+      "Unmarried": 5125,
+      "Wife": 2331,
+      "Other-relative": 1506
+    },
+    "race": {
+      "White": 41762,
+      "Black": 4685,
+      "Asian-Pac-Islander": 1519,
+      "Amer-Indian-Eskimo": 470,
+      "Other": 406
+    },
+    "sex": {
+      "Male": 32650,
+      "Female": 16192
+    },
+    "native_country": {
+      "United-States": 43832,
+      "Mexico": 951,
+      "Philippines": 295,
+      "Germany": 206,
+      "Puerto-Rico": 184,
+      "Canada": 182,
+      "El-Salvador": 155,
+      "India": 151,
+      "Cuba": 138,
+      "England": 127,
+      "China": 122,
+      "South": 115,
+      "Jamaica": 106,
+      "Italy": 105,
+      "Dominican-Republic": 103,
+      "Japan": 92,
+      "Guatemala": 88,
+      "Poland": 87,
+      "Vietnam": 86,
+      "Columbia": 85,
+      "Haiti": 75,
+      "Portugal": 67,
+      "Taiwan": 65,
+      "Iran": 59,
+      "Greece": 49,
+      "Nicaragua": 49,
+      "Peru": 46,
+      "Ecuador": 45,
+      "France": 38,
+      "Ireland": 37,
+      "Thailand": 30,
+      "Hong": 30,
+      "Cambodia": 28,
+      "Trinadad&Tobago": 27,
+      "Outlying-US(Guam-USVI-etc)": 23,
+      "Laos": 23,
+      "Yugoslavia": 23,
+      "Scotland": 21,
+      "Honduras": 20,
+      "Hungary": 19,
+      "Holand-Netherlands": 1
+    }
+  },
+  "ordered_transform": {},
+  "numeric_transform": {
+    "age": {
+      "encoded_column": "age",
+      "impute_median": 37.0,
+      "mean": 38.593295893295895,
+      "scale": 13.645757115004118
+    },
+    "education_num": {
+      "encoded_column": "education_num",
+      "impute_median": 10.0,
+      "mean": 10.083783783783783,
+      "scale": 2.5824216645420726
+    },
+    "capital_gain": {
+      "encoded_column": "capital_gain",
+      "impute_median": 0.0,
+      "mean": 1074.6647946647947,
+      "scale": 7382.234339631636
+    },
+    "capital_loss": {
+      "encoded_column": "capital_loss",
+      "impute_median": 0.0,
+      "mean": 87.37227097227097,
+      "scale": 403.4581006130633
+    },
+    "hours_per_week": {
+      "encoded_column": "hours_per_week",
+      "impute_median": 40.0,
+      "mean": 40.457177957177954,
+      "scale": 12.403930944744296
+    }
+  },
+  "categorical_transform": {
+    "workclass": {
+      "impute_mode": "Private",
+      "categories": [
+        "Federal-gov",
+        "Local-gov",
+        "Never-worked",
+        "Private",
+        "Self-emp-inc",
+        "Self-emp-not-inc",
+        "State-gov",
+        "Without-pay"
+      ],
+      "encoded_columns": [
+        "workclass_Federal-gov",
+        "workclass_Local-gov",
+        "workclass_Never-worked",
+        "workclass_Private",
+        "workclass_Self-emp-inc",
+        "workclass_Self-emp-not-inc",
+        "workclass_State-gov",
+        "workclass_Without-pay"
+      ]
+    },
+    "marital_status": {
+      "impute_mode": "Married-civ-spouse",
+      "categories": [
+        "Divorced",
+        "Married-AF-spouse",
+        "Married-civ-spouse",
+        "Married-spouse-absent",
+        "Never-married",
+        "Separated",
+        "Widowed"
+      ],
+      "encoded_columns": [
+        "marital_status_Divorced",
+        "marital_status_Married-AF-spouse",
+        "marital_status_Married-civ-spouse",
+        "marital_status_Married-spouse-absent",
+        "marital_status_Never-married",
+        "marital_status_Separated",
+        "marital_status_Widowed"
+      ]
+    },
+    "occupation": {
+      "impute_mode": "Prof-specialty",
+      "categories": [
+        "Adm-clerical",
+        "Armed-Forces",
+        "Craft-repair",
+        "Exec-managerial",
+        "Farming-fishing",
+        "Handlers-cleaners",
+        "Machine-op-inspct",
+        "Other-service",
+        "Priv-house-serv",
+        "Prof-specialty",
+        "Protective-serv",
+        "Sales",
+        "Tech-support",
+        "Transport-moving"
+      ],
+      "encoded_columns": [
+        "occupation_Adm-clerical",
+        "occupation_Armed-Forces",
+        "occupation_Craft-repair",
+        "occupation_Exec-managerial",
+        "occupation_Farming-fishing",
+        "occupation_Handlers-cleaners",
+        "occupation_Machine-op-inspct",
+        "occupation_Other-service",
+        "occupation_Priv-house-serv",
+        "occupation_Prof-specialty",
+        "occupation_Protective-serv",
+        "occupation_Sales",
+        "occupation_Tech-support",
+        "occupation_Transport-moving"
+      ]
+    },
+    "relationship": {
+      "impute_mode": "Husband",
+      "categories": [
+        "Husband",
+        "Not-in-family",
+        "Other-relative",
+        "Own-child",
+        "Unmarried",
+        "Wife"
+      ],
+      "encoded_columns": [
+        "relationship_Husband",
+        "relationship_Not-in-family",
+        "relationship_Other-relative",
+        "relationship_Own-child",
+        "relationship_Unmarried",
+        "relationship_Wife"
+      ]
+    },
+    "race": {
+      "impute_mode": "White",
+      "categories": [
+        "Amer-Indian-Eskimo",
+        "Asian-Pac-Islander",
+        "Black",
+        "Other",
+        "White"
+      ],
+      "encoded_columns": [
+        "race_Amer-Indian-Eskimo",
+        "race_Asian-Pac-Islander",
+        "race_Black",
+        "race_Other",
+        "race_White"
+      ]
+    },
+    "sex": {
+      "impute_mode": "Male",
+      "categories": [
+        "Female",
+        "Male"
+      ],
+      "encoded_columns": [
+        "sex_Female",
+        "sex_Male"
+      ]
+    },
+    "native_country": {
+      "impute_mode": "United-States",
+      "categories": [
+        "Cambodia",
+        "Canada",
+        "China",
+        "Columbia",
+        "Cuba",
+        "Dominican-Republic",
+        "Ecuador",
+        "El-Salvador",
+        "England",
+        "France",
+        "Germany",
+        "Greece",
+        "Guatemala",
+        "Haiti",
+        "Holand-Netherlands",
+        "Honduras",
+        "Hong",
+        "Hungary",
+        "India",
+        "Iran",
+        "Ireland",
+        "Italy",
+        "Jamaica",
+        "Japan",
+        "Laos",
+        "Mexico",
+        "Nicaragua",
+        "Outlying-US(Guam-USVI-etc)",
+        "Peru",
+        "Philippines",
+        "Poland",
+        "Portugal",
+        "Puerto-Rico",
+        "Scotland",
+        "South",
+        "Taiwan",
+        "Thailand",
+        "Trinadad&Tobago",
+        "United-States",
+        "Vietnam",
+        "Yugoslavia"
+      ],
+      "encoded_columns": [
+        "native_country_Cambodia",
+        "native_country_Canada",
+        "native_country_China",
+        "native_country_Columbia",
+        "native_country_Cuba",
+        "native_country_Dominican-Republic",
+        "native_country_Ecuador",
+        "native_country_El-Salvador",
+        "native_country_England",
+        "native_country_France",
+        "native_country_Germany",
+        "native_country_Greece",
+        "native_country_Guatemala",
+        "native_country_Haiti",
+        "native_country_Holand-Netherlands",
+        "native_country_Honduras",
+        "native_country_Hong",
+        "native_country_Hungary",
+        "native_country_India",
+        "native_country_Iran",
+        "native_country_Ireland",
+        "native_country_Italy",
+        "native_country_Jamaica",
+        "native_country_Japan",
+        "native_country_Laos",
+        "native_country_Mexico",
+        "native_country_Nicaragua",
+        "native_country_Outlying-US(Guam-USVI-etc)",
+        "native_country_Peru",
+        "native_country_Philippines",
+        "native_country_Poland",
+        "native_country_Portugal",
+        "native_country_Puerto-Rico",
+        "native_country_Scotland",
+        "native_country_South",
+        "native_country_Taiwan",
+        "native_country_Thailand",
+        "native_country_Trinadad&Tobago",
+        "native_country_United-States",
+        "native_country_Vietnam",
+        "native_country_Yugoslavia"
+      ]
+    }
+  },
+  "seed": 42,
+  "input_sha256": {
+    "adult.data": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+    "adult.test": "a2a9044bc167a35b2361efbabec64e89d69ce82d9790d2980119aac5fd7e9c05"
+  },
+  "versions": {
+    "python": "3.13.5",
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "joblib": "1.4.2"
+  },
+  "split_policy": "Official Adult test and 87.5/12.5 source-train split",
+  "feature_types": {
+    "numerical": [
+      "age",
+      "capital_gain",
+      "capital_loss",
+      "hours_per_week"
+    ],
+    "ordinal": [
+      "education_num"
+    ],
+    "categorical": [
+      "workclass",
+      "marital_status",
+      "occupation",
+      "relationship",
+      "race",
+      "sex",
+      "native_country"
+    ]
+  },
+  "protected_fields": [
+    "race",
+    "sex"
+  ],
+  "immutable_fields": [
+    "age",
+    "race",
+    "sex",
+    "native_country"
+  ],
+  "actionability_metadata": null,
+  "excluded_predictors": [
+    "fnlwgt",
+    "education"
+  ]
+}
