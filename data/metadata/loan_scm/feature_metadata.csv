@@ -1,0 +1,8 @@
+name,upstream,parents,equation,noise,domain,type,immutable,protected,directly_actionable,indirectly_changeable,direction
+gender,x1,,u1,Bernoulli(.5),"{0,1}",binary,True,True,False,False,no direct action
+age,x2,,u2-35,"Gamma(shape=10,scale=3.5)","(-35,infinity)",continuous,True,False,False,False,no direct action
+education,x3,"gender,age",sigmoid(-1+.5*G+sigmoid(.1*A)+u3)-.5,"Normal(0,sd=.5)","(-.5,.5)",continuous,False,False,True,False,either within domain
+loan_amount,x4,"gender,age",1-.01*(A-5)^2+G+u4,"Normal(0,sd=2)",real,continuous,False,False,True,False,either within domain
+loan_duration,x5,"gender,age,loan_amount",-1+.1*A+2*G+L+u5,"Normal(0,sd=3)",real,continuous,False,False,False,True,no direct action
+income,x6,"gender,age,education",-4+.1*(A+35)+2*G+G*E+u6,"Normal(0,sd=2)",real,continuous,False,False,True,True,either within domain
+savings,x7,income,"-4+1.5*max(I,0)+u7","Normal(0,sd=5)",real,continuous,False,False,True,True,either within domain
