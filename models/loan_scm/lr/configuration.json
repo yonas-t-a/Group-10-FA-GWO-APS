@@ -1,0 +1,70 @@
+{
+  "input_features": [
+    "gender",
+    "age",
+    "education",
+    "loan_amount",
+    "loan_duration",
+    "income",
+    "savings"
+  ],
+  "threshold": 0.5,
+  "seed": 42,
+  "sklearn_version": "1.6.1",
+  "validation": {
+    "accuracy": 0.735,
+    "precision": 0.717741935483871,
+    "recall": 0.8317757009345794,
+    "f1": 0.7705627705627706,
+    "roc_auc": 0.7966033564465882,
+    "tn": 58,
+    "fp": 35,
+    "fn": 18,
+    "tp": 89,
+    "balanced_accuracy": 0.7277158074565371,
+    "specificity": 0.6236559139784946
+  },
+  "selected_trial": 4,
+  "scaler": null,
+  "refit": {
+    "parameters": {
+      "C": 0.01,
+      "class_weight": null,
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": null,
+      "max_iter": 1000,
+      "multi_class": "deprecated",
+      "n_jobs": null,
+      "penalty": "l2",
+      "random_state": 42,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "fit_seconds": 0.012063101981766522,
+    "iterations": 9,
+    "converged": true,
+    "warnings": [],
+    "loss_curve": []
+  },
+  "params": {
+    "C": 0.01,
+    "class_weight": null,
+    "dual": false,
+    "fit_intercept": true,
+    "intercept_scaling": 1,
+    "l1_ratio": null,
+    "max_iter": 1000,
+    "multi_class": "deprecated",
+    "n_jobs": null,
+    "penalty": "l2",
+    "random_state": 42,
+    "solver": "lbfgs",
+    "tol": 0.0001,
+    "verbose": 0,
+    "warm_start": false
+  }
+}
