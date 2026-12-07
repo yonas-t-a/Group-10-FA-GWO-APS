@@ -1,0 +1,221 @@
+{
+  "raw_predictor_count": 7,
+  "model_input_columns": [
+    "gender",
+    "age",
+    "education",
+    "loan_amount",
+    "loan_duration",
+    "income",
+    "savings"
+  ],
+  "processed_dimensions": {
+    "rows": 2000,
+    "predictors": 8
+  },
+  "encoded_columns": [
+    "age",
+    "education",
+    "loan_amount",
+    "loan_duration",
+    "income",
+    "savings",
+    "gender_0",
+    "gender_1"
+  ],
+  "original_missing_counts": {
+    "gender": 0,
+    "age": 0,
+    "education": 0,
+    "loan_amount": 0,
+    "loan_duration": 0,
+    "income": 0,
+    "savings": 0
+  },
+  "duplicate_predictor_rows_beyond_first": 0,
+  "held_out_rows_matching_training_predictors": {
+    "validation": 0,
+    "test": 0
+  },
+  "split_target_counts": {
+    "test": {
+      "0": 186,
+      "1": 214
+    },
+    "train": {
+      "0": 650,
+      "1": 750
+    },
+    "validation": {
+      "0": 93,
+      "1": 107
+    }
+  },
+  "protected_target_counts": {
+    "gender": {
+      "0": {
+        "0": 413,
+        "1": 574
+      },
+      "1": {
+        "0": 516,
+        "1": 497
+      }
+    }
+  },
+  "numeric_statistics": {
+    "age": {
+      "count": 2000.0,
+      "mean": 0.110921,
+      "std": 11.099816,
+      "min": -24.535621,
+      "25%": -7.758951,
+      "50%": -0.868377,
+      "75%": 6.680928,
+      "max": 62.066447
+    },
+    "education": {
+      "count": 2000.0,
+      "mean": -0.063145,
+      "std": 0.139234,
+      "min": -0.410342,
+      "25%": -0.167905,
+      "50%": -0.067418,
+      "75%": 0.030992,
+      "max": 0.352721
+    },
+    "loan_amount": {
+      "count": 2000.0,
+      "mean": 0.053857,
+      "std": 2.957946,
+      "min": -35.354558,
+      "25%": -1.580324,
+      "50%": 0.320448,
+      "75%": 1.969734,
+      "max": 8.371577
+    },
+    "loan_duration": {
+      "count": 2000.0,
+      "mean": -0.019324,
+      "std": 4.585115,
+      "min": -30.324753,
+      "25%": -2.846613,
+      "50%": 0.012479,
+      "75%": 3.137146,
+      "max": 12.995136
+    },
+    "income": {
+      "count": 2000.0,
+      "mean": 0.550024,
+      "std": 2.549167,
+      "min": -7.861645,
+      "25%": -1.255474,
+      "50%": 0.602236,
+      "75%": 2.228563,
+      "max": 10.455819
+    },
+    "savings": {
+      "count": 2000.0,
+      "mean": -1.98066,
+      "std": 5.701788,
+      "min": -22.762316,
+      "25%": -5.914319,
+      "50%": -1.964592,
+      "75%": 1.81896,
+      "max": 16.670254
+    }
+  },
+  "categorical_counts": {
+    "gender": {
+      "1": 1013,
+      "0": 987
+    }
+  },
+  "ordered_transform": {},
+  "numeric_transform": {
+    "age": {
+      "encoded_column": "age",
+      "impute_median": -0.9120159053731776,
+      "mean": 0.07500553514993023,
+      "scale": 11.1006578628795
+    },
+    "education": {
+      "encoded_column": "education",
+      "impute_median": -0.06705443970615152,
+      "mean": -0.06074581131857621,
+      "scale": 0.14065977260466697
+    },
+    "loan_amount": {
+      "encoded_column": "loan_amount",
+      "impute_median": 0.2415925233181913,
+      "mean": 0.047361906450805444,
+      "scale": 2.823740501771515
+    },
+    "loan_duration": {
+      "encoded_column": "loan_duration",
+      "impute_median": 0.02649083482331549,
+      "mean": 0.03747711815595185,
+      "scale": 4.428335989913577
+    },
+    "income": {
+      "encoded_column": "income",
+      "impute_median": 0.61425180096526,
+      "mean": 0.5800067513541084,
+      "scale": 2.5549345517351343
+    },
+    "savings": {
+      "encoded_column": "savings",
+      "impute_median": -1.9693177570594922,
+      "mean": -1.9461674163995637,
+      "scale": 5.727823304503515
+    }
+  },
+  "categorical_transform": {
+    "gender": {
+      "impute_mode": 1.0,
+      "categories": [
+        0,
+        1
+      ],
+      "encoded_columns": [
+        "gender_0",
+        "gender_1"
+      ]
+    }
+  },
+  "seed": 42,
+  "input_sha256": {
+    "loan_scm.csv": "95fe4cb705850cacdabea5d07970629eca231554bcc37818ddc0136e083c9e3a"
+  },
+  "versions": {
+    "python": "3.13.5",
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "joblib": "1.4.2"
+  },
+  "split_policy": "Stratified 70/10/20 train, validation, test",
+  "feature_types": {
+    "numerical": [
+      "age",
+      "education",
+      "loan_amount",
+      "loan_duration",
+      "income",
+      "savings"
+    ],
+    "ordinal": [],
+    "categorical": [
+      "gender"
+    ]
+  },
+  "protected_fields": [
+    "gender"
+  ],
+  "immutable_fields": [
+    "gender",
+    "age"
+  ],
+  "actionability_metadata": null,
+  "excluded_predictors": []
+}
