@@ -1,0 +1,11 @@
+dataset,classifier,method,condition,instance_id,seed,sensitivity,evaluable,requested
+loan_scm,mlp,NICE,stability,loan-252,1,4.666650450558946,3,5
+loan_scm,mlp,NICE,stability,loan-1848,1,3.9072211795832956,5,5
+loan_scm,mlp,NICE,stability,loan-1609,1,,0,5
+loan_scm,mlp,NICE,stability,loan-954,1,6.99998417194281,2,5
+loan_scm,mlp,NICE,stability,loan-49,1,,0,5
+loan_scm,mlp,NICE,stability,loan-1749,1,,0,5
+loan_scm,mlp,NICE,stability,loan-200,1,3.3934806570045692,5,5
+loan_scm,mlp,NICE,stability,loan-1665,1,5.256409547392658,5,5
+loan_scm,mlp,NICE,stability,loan-251,1,,0,5
+loan_scm,mlp,NICE,stability,loan-1714,1,,0,5

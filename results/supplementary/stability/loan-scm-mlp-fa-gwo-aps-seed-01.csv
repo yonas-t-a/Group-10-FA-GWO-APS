@@ -1,0 +1,11 @@
+dataset,classifier,method,condition,instance_id,seed,sensitivity,evaluable,requested
+loan_scm,mlp,FA-GWO-APS,stability,loan-252,1,12.622293648758832,5,5
+loan_scm,mlp,FA-GWO-APS,stability,loan-1848,1,1.9291157459848436,5,5
+loan_scm,mlp,FA-GWO-APS,stability,loan-1609,1,6.17495553602282,4,5
+loan_scm,mlp,FA-GWO-APS,stability,loan-954,1,,0,5
+loan_scm,mlp,FA-GWO-APS,stability,loan-49,1,13.756052152787566,5,5
+loan_scm,mlp,FA-GWO-APS,stability,loan-1749,1,,0,5
+loan_scm,mlp,FA-GWO-APS,stability,loan-200,1,5.412375189338341,5,5
+loan_scm,mlp,FA-GWO-APS,stability,loan-1665,1,4.085729564089691,5,5
+loan_scm,mlp,FA-GWO-APS,stability,loan-251,1,8.102761422842487,5,5
+loan_scm,mlp,FA-GWO-APS,stability,loan-1714,1,12.095846514098634,5,5
