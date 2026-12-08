@@ -176,7 +176,7 @@ def reports(source, stage, inventory):
     figures = {p for p in actual if p.parent == Path("figures") and p.suffix == ".png"}
     vectors = {p.with_suffix(".svg") for p in figures}
     if (
-        len(figures) != 14
+        len(figures) != 16
         or not vectors <= actual
         or actual != expected | figures | vectors
     ):

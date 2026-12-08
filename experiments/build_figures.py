@@ -8,7 +8,10 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.colors import Normalize, to_rgba
 from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
+from matplotlib.ticker import PercentFormatter
 import numpy as np
 import pandas as pd
 
@@ -247,6 +250,90 @@ def method_comparison(main, out):
     finish(fig, out, "query-progress-and-seed-variability")
 
 
+def validity_actionability_gap(comparison, out):
+    fig, axes = plt.subplots(1, 2, figsize=(10.5, 4.1), sharey=True, layout="constrained")
+    methods = list(COLORS)
+
+    def number(value):
+        return f"{value:.2f}".rstrip("0").rstrip(".")
+
+    for ax, (family, title) in zip(axes, [("lr", "Logistic regression"), ("mlp", "Multilayer perceptron")]):
+        keys = [(family, "loan_scm", method) for method in methods]
+        rates = comparison[["validity_rate", "actionable_success_rate"]].reindex(keys)
+        rates = rates.apply(pd.to_numeric, errors="coerce") * 100
+        x = np.arange(len(methods))
+        colors = [COLORS[m] for m in methods]
+        valid = ax.bar(x - .19, rates.validity_rate, .36,
+                       color=[to_rgba(c, .14) for c in colors], edgecolor=colors, hatch="//")
+        actionable = ax.bar(x + .19, rates.actionable_success_rate, .36, color=colors)
+        for bars, values in [(valid, rates.validity_rate), (actionable, rates.actionable_success_rate)]:
+            ax.bar_label(bars, labels=[number(v) + "%" if pd.notna(v) else "" for v in values],
+                         padding=3, fontsize=8)
+        gaps = rates.validity_rate - rates.actionable_success_rate
+        ax.set_xticks(x, [f"{m}\n{number(g)} pp" if pd.notna(g) else f"{m}\nNA"
+                          for m, g in zip(methods, gaps)])
+        ax.set_title(title)
+        ax.set_ylim(0, 113)
+        ax.set_yticks([0, 25, 50, 75, 100])
+        ax.yaxis.set_major_formatter(PercentFormatter(100, decimals=0))
+        ax.grid(axis="y", color="0.90", linewidth=.6)
+        ax.set_axisbelow(True)
+        ax.spines[["right", "top"]].set_visible(False)
+    axes[0].set_ylabel("Share of held-out attempts")
+    axes[1].legend(handles=[Patch(facecolor="white", edgecolor="0.35", hatch="//", label="Predictive validity"),
+                            Patch(facecolor="0.35", label="Actionable success")],
+                   loc="upper center", bbox_to_anchor=(.5, -.17), ncols=2, frameon=False)
+    fig.suptitle("Validity–Actionability Gap on Loan SCM", fontsize=14, fontweight="bold")
+    fig.supxlabel("Values below each method give validity minus actionable success in percentage points (pp).",
+                  fontsize=9)
+    finish(fig, out, "validity-actionability-gap")
+
+
+def relative_sparsity_proximity(comparison, out):
+    baselines = [m for m in COLORS if m != "FA-GWO-APS"]
+    conditions = [(f, d) for d in CONFIG["datasets"] for f in CONFIG["classifiers"]]
+    metrics = {"changed_feature_count": "Changed-feature count (S)", "gower_distance": "Gower distance"}
+    reductions = {}
+    for metric in metrics:
+        means = comparison[metric].unstack("method").reindex(
+            index=conditions, columns=["FA-GWO-APS", *baselines]
+        ).apply(pd.to_numeric, errors="coerce")
+        reference = means[baselines].replace(0, np.nan)
+        reductions[metric] = 100 * reference.sub(means["FA-GWO-APS"], axis=0) / reference
+
+    # A common symmetric scale keeps regressions visible, including increases above 100%.
+    values = np.stack([frame.to_numpy() for frame in reductions.values()])
+    finite = values[np.isfinite(values)]
+    limit = max(100, 25 * np.ceil(abs(finite).max() / 25)) if finite.size else 100
+    norm = Normalize(-limit, limit)
+    cmap = plt.get_cmap("RdBu").with_extremes(bad="#e8eaed")
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4.8), sharey=True, layout="constrained")
+    for ax, (metric, frame) in zip(axes, reductions.items()):
+        image = ax.pcolormesh(np.arange(len(baselines) + 1) - .5, np.arange(len(conditions) + 1) - .5,
+                              frame.to_numpy(), cmap=cmap, norm=norm, shading="flat")
+        ax.set_ylim(len(conditions) - .5, -.5)
+        ax.set_title(metrics[metric], pad=9)
+        ax.set_xticks(range(len(baselines)), baselines)
+        ax.set_yticks(range(len(conditions)), [f"{NAMES[d]} · {f.upper()}" for f, d in conditions])
+        ax.tick_params(length=0, pad=5)
+        ax.spines[:].set_visible(False)
+        for row, (family, dataset) in enumerate(conditions):
+            if row and dataset != conditions[row - 1][1]:
+                ax.axhline(row - .5, color="white", lw=2)
+            for col, value in enumerate(frame.iloc[row]):
+                label = "NA" if pd.isna(value) else f"{value:+.1f}%" if value else "0.0%"
+                ax.text(col, row, label, ha="center", va="center", fontsize=10,
+                        color="white" if abs(value) > .62 * limit else "#17232b")
+    fig.suptitle("Relative Sparsity and Proximity Improvement", fontsize=14, fontweight="bold")
+    bar = fig.colorbar(image, ax=axes, location="bottom", shrink=.65, aspect=48, pad=.08)
+    bar.solids.set_rasterized(False)
+    bar.ax.xaxis.set_major_formatter(PercentFormatter(100, decimals=0))
+    bar.set_label("FA-GWO-APS reduction relative to each baseline (%)")
+    fig.supxlabel("Each method is averaged over its eligible factuals. Negative values indicate an increase.\n"
+                  "NA indicates an unavailable mean or a zero baseline mean.", fontsize=9)
+    finish(fig, out, "relative-sparsity-proximity-improvement")
+
+
 def build_figures(snapshot_dir, output_dir, tables=None):
     root, out = Path(snapshot_dir), Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -267,6 +354,13 @@ def build_figures(snapshot_dir, output_dir, tables=None):
             "figure.facecolor": "white",
         }
     ):
+        comparison = pd.concat(
+            {family: tables[name].set_index(["dataset", "method"])
+             for family, name in [("lr", "logistic-regression"), ("mlp", "multilayer-perceptron")]},
+            names=["classifier"],
+        )
+        validity_actionability_gap(comparison, out)
+        relative_sparsity_proximity(comparison, out)
         method_comparison(main, out)
         for family in CONFIG["classifiers"]:
             optimizer_plots(main, out, family)

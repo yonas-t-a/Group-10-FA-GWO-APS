@@ -271,6 +271,7 @@ def add_statistics(stats, d, f, other, control, treatment, kind):
 
 
 def trials_by_variant(main, ablation, stats):
+    comparison_seeds = set(json.loads((ROOT / "configs/ablation.json").read_text())["comparison_seeds"])
     rows, gaps = [], []
     for d in CONFIG["datasets"]:
         ids = set(reserved(d)[:3])
@@ -295,11 +296,7 @@ def trials_by_variant(main, ablation, stats):
                         if set(g.instance_id) == ids and len(g) == len(ids)
                     }
 
-                seeds = (
-                    complete(part)
-                    & complete(full)
-                    & set(range(1, CONFIG["report_seed_cap"] + 1))
-                )
+                seeds = complete(part) & complete(full) & comparison_seeds
                 groups = [full[full.seed.isin(seeds)], part[part.seed.isin(seeds)]]
                 if seeds:
                     add_statistics(stats, d, f, variant, *groups, "ablation")
