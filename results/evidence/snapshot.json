@@ -1,0 +1,134 @@
+{
+  "cutoff_utc": "2026-12-07T08:00:41+00:00",
+  "unique_trials": 22097,
+  "sources": {
+    "reserved_loan": 2880,
+    "loan_main": 4800,
+    "loan_supplement": 345,
+    "real_heldout": 14072
+  },
+  "loan_scm_ablation_update": {
+    "updated_utc": "2026-12-07T12:19:15+00:00",
+    "complete_seeds": {
+      "lr": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "mlp": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "trial_counts": {
+      "lr": 72,
+      "mlp": 60
+    }
+  },
+  "ablation_update": {
+    "updated_utc": "2026-12-07T15:16:42+00:00",
+    "added_trials": {
+      "adult": 120,
+      "german_credit": 120
+    },
+    "complete_seeds_across_all_datasets": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "heldout_main_seed_update": {
+    "updated_utc": "2026-12-08T10:40:10+00:00",
+    "datasets": [
+      "adult",
+      "german_credit"
+    ],
+    "seeds": {
+      "FA-GWO-APS": [
+        11,
+        24
+      ],
+      "DiCE-Genetic": [
+        11,
+        30
+      ],
+      "MCCE": [
+        11,
+        30
+      ]
+    },
+    "per_seed_files": 216,
+    "trial_records": 8208
+  },
+  "heldout_fa_seeds_25_30_update": {
+    "updated_utc": "2026-12-08T15:22:42+00:00",
+    "datasets": [
+      "adult",
+      "german_credit"
+    ],
+    "seeds": {
+      "FA-GWO-APS": [
+        25,
+        30
+      ]
+    },
+    "per_seed_files": 24,
+    "trial_records": 912
+  },
+  "loan_scm_main_seed_update": {
+    "updated_utc": "2026-12-08T16:06:22+00:00",
+    "seeds": [
+      28,
+      29,
+      30
+    ],
+    "completed_seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ],
+    "added_trials_by_method": {
+      "DiCE-Genetic": 192,
+      "FA-GWO-APS": 196,
+      "MCCE": 192
+    },
+    "added_trials": 580,
+    "reused_rows_in_updated_files": 140,
+    "per_seed_files": 18
+  }
+}

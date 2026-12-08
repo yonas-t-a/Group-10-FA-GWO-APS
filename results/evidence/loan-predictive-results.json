@@ -1,0 +1,54 @@
+{
+  "lr": {
+    "trials": 11,
+    "converged": 11,
+    "test": {
+      "accuracy": 0.76,
+      "precision": 0.7633928571428571,
+      "recall": 0.7990654205607477,
+      "f1": 0.7808219178082192,
+      "roc_auc": 0.8359963822731384,
+      "tn": 133,
+      "fp": 53,
+      "fn": 43,
+      "tp": 171,
+      "balanced_accuracy": 0.757059592000804,
+      "specificity": 0.7150537634408602
+    },
+    "sha256": "420472181056698f7b55e48df79e83b868d8eca7949f74ebaa6c9c7d1c2ef02d"
+  },
+  "mlp": {
+    "trials": 53,
+    "converged": 40,
+    "test": {
+      "accuracy": 0.8775,
+      "precision": 0.8666666666666667,
+      "recall": 0.9112149532710281,
+      "f1": 0.8883826879271071,
+      "roc_auc": 0.9417646467691689,
+      "tn": 156,
+      "fp": 30,
+      "fn": 19,
+      "tp": 195,
+      "balanced_accuracy": 0.8749623153451915,
+      "specificity": 0.8387096774193549
+    },
+    "sha256": "a8a36d3ab06282571e41965527026aac8bb4d6789fe1ea61dcc53331d100df0e"
+  },
+  "reserved": {
+    "eligible": 137,
+    "selected": 40,
+    "gender": {
+      "1": 22,
+      "0": 18
+    }
+  },
+  "development": {
+    "eligible": 62,
+    "selected": 40,
+    "gender": {
+      "1": 26,
+      "0": 14
+    }
+  }
+}
