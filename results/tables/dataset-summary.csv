@@ -1,0 +1,4 @@
+dataset,rows,inputs,numerical,ordinal,categorical,test,train,validation,unfavorable,favorable,reserved_held_out,split_classes_json
+adult,48842,12,4,1,7,16281,28490,4071,37155,11687,40,"{""test"": {""0"": 12435, ""1"": 3846}, ""train"": {""0"": 21629, ""1"": 6861}, ""validation"": {""0"": 3091, ""1"": 980}}"
+german_credit,1000,20,3,4,13,200,700,100,300,700,36,"{""test"": {""0"": 60, ""1"": 140}, ""train"": {""0"": 210, ""1"": 490}, ""validation"": {""0"": 30, ""1"": 70}}"
+loan_scm,2000,7,6,0,1,400,1400,200,929,1071,40,"{""test"": {""0"": 186, ""1"": 214}, ""train"": {""0"": 650, ""1"": 750}, ""validation"": {""0"": 93, ""1"": 107}}"
