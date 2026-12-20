@@ -1,10 +1,13 @@
 """Local execution, deterministic scheduling and matched inference checks."""
 
+import hashlib
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
+import joblib
+import numpy as np
 import pandas as pd
 
 from experiments import import_snapshot, report_data, run
@@ -12,12 +15,64 @@ from experiments.prepare_benchmarks import validation_scores
 from experiments.full import plan
 from experiments.report_data import FULL, assignment, blocks, filename
 from experiments.reporting.portable_stats import matched_values, signed_ranks
-from experiments.verify import verify
+from experiments.verify import RELEASE, verify
+from src.preprocessing.benchmarks import DATA, NEW, ROOT, memberships, records
 
 
 class ReleaseTests(unittest.TestCase):
     def test_freeze(self):
         verify()
+
+    def test_benchmark_exports(self):
+        def read(path):
+            return pd.read_csv(
+                path, index_col="instance_id", float_precision="round_trip"
+            )
+
+        for name in NEW:
+            with self.subTest(dataset=name):
+                frame = records(name)
+                split = memberships(name, frame)
+                test = read(DATA / "splits" / f"{name}_test.csv")
+                pd.testing.assert_frame_equal(test, frame.loc[split.eq("test")])
+
+                processed = read(DATA / "processed" / f"{name}.csv")
+                transformer = joblib.load(
+                    DATA / "processed" / f"{name}_transformer.joblib"
+                )
+                pd.testing.assert_series_equal(processed.pop("target"), frame.target)
+                self.assertEqual(
+                    list(processed), list(transformer.get_feature_names_out())
+                )
+                np.testing.assert_allclose(
+                    processed,
+                    transformer.transform(frame.drop(columns="target")),
+                    rtol=0,
+                    atol=1e-12,
+                )
+
+                facts = read(DATA / "factual_instances" / f"{name}_factual.csv")
+                fingerprint = hashlib.sha256(
+                    "\n".join(sorted(facts.index)).encode()
+                ).hexdigest()
+                self.assertEqual(fingerprint, RELEASE["cohorts"][name])
+                self.assertTrue(facts.index.isin(test.index).all())
+                pd.testing.assert_series_equal(
+                    facts.target, test.loc[facts.index, "target"]
+                )
+                for family in RELEASE["models"]:
+                    model = joblib.load(
+                        ROOT / "models" / name / family / "model.joblib"
+                    )
+                    scores = model.predict_proba(facts[model.feature_names_in_])[:, 1]
+                    self.assertTrue((scores < 0.5).all())
+                    self.assertTrue(facts[f"{family}_prediction"].eq(0).all())
+                    np.testing.assert_allclose(
+                        scores,
+                        facts[f"{family}_probability_favorable"],
+                        rtol=0,
+                        atol=1e-12,
+                    )
 
     def test_plan(self):
         self.assertEqual(plan(), {"main": (37752, 0), "ablation": (18720, 4680)})

@@ -2,7 +2,7 @@
 
 Each source retains its own terms. This repository grants no additional rights to the underlying data. The [source manifest](metadata/phase3.json) records the versions, original filenames, favorable labels and SHA-256 digests used for the experiments.
 
-## Included files and official sources
+## Included data and provenance
 
 The raw COMPAS CSV and Give Me Some Credit ZIP are included in `data/raw/` alongside the UCI inputs. All eight frozen pipelines are listed in the [model manifest](../models/release-manifest.csv). Verify the existing files offline with `python data/download.py --check`. The [published analysis](../results/README.md) runs independently of these inputs.
 
@@ -14,9 +14,19 @@ The [original CSV](https://raw.githubusercontent.com/propublica/compas-analysis/
 
 ### Give Me Some Credit
 
-Use the [official Kaggle competition download](https://www.kaggle.com/competitions/GiveMeSomeCredit/data). Review the [competition rules](https://www.kaggle.com/competitions/GiveMeSomeCredit/rules) and [Kaggle terms](https://www.kaggle.com/terms) before using or sharing the data.
+The included ZIP comes from the [official Kaggle competition](https://www.kaggle.com/competitions/GiveMeSomeCredit/data). Review the [competition rules](https://www.kaggle.com/competitions/GiveMeSomeCredit/rules) and [Kaggle terms](https://www.kaggle.com/terms) before using or sharing the data.
 
 The original ZIP is stored as `data/raw/GiveMeSomeCredit.zip`. Keep it compressed. The benchmark uses the labeled `cs-training.csv` member, removes invalid age and delinquency codes, and treats absence of serious delinquency as favorable. Repacking the ZIP changes its checksum.
+
+### Included derived files
+
+For `compas` and `give_me_some_credit`, the repository also includes the following files under `data/`.
+
+- `processed/<dataset>.csv` contains encoded predictors and the favorable target. The matching `<dataset>_transformer.joblib` comes from the frozen pipeline.
+- `splits/<dataset>.csv` assigns rows to training, validation or testing. The corresponding `<dataset>_test.csv` retains the semantic test features and original missing values.
+- `factual_instances/<dataset>_factual.csv` contains 40 held-out cases per dataset, their features, labels and both classifiers’ predictions and favorable probabilities. Six selected Give Me Some Credit cases use training-set imputation for missing features.
+
+The derived CSVs use row identifiers that can be linked to the raw files. Treat them as sensitive. COMPAS names and birth dates are excluded from the derived files. The published results use separate dataset-local case labels.
 
 ### Optional recovery of missing files
 

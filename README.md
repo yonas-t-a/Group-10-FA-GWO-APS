@@ -9,13 +9,13 @@ configs/
   final/                     Frozen settings and four ablation variants
   main.json, ablation.json   Historical dependencies of the frozen source
 data/
-  COPYRIGHT.md               Attribution, access terms and official downloads
+  COPYRIGHT.md               Attribution, terms and optional source recovery
   download.py                Verify or restore two raw inputs
   metadata/                  Source provenance and feature rules
   raw/                       Benchmark inputs
-  processed/                 Archived preprocessing artifacts
-  splits/                    Split membership
-  factual_instances/         Factual cohorts
+  processed/                 Encoded CSVs and fitted transformers
+  splits/                    Split membership and held-out test CSVs
+  factual_instances/         Selected test cases and frozen LR/MLP predictions
 models/
   release-manifest.csv       Required paths, checksums and distribution status
   <dataset>/{lr,mlp}/        Configuration and frozen pipeline
@@ -47,7 +47,7 @@ results/                     Published results and regenerated outputs
 
 ### Verify and reproduce the published analysis
 
-Use Bash and Python 3.13 from the repository root. The checkout includes the four benchmark datasets, all eight frozen pipelines and the published results. Review [dataset terms](data/COPYRIGHT.md) and load only trusted model files.
+Use Bash and Python 3.13 from the repository root. The checkout includes Adult Income, South German Credit, COMPAS and Give Me Some Credit, all eight frozen pipelines and the published results. No separate dataset downloads or Kaggle credentials are required. Loan SCM is a historical supplementary dataset. Review [dataset terms](data/COPYRIGHT.md) and load only trusted model files.
 
 ```bash
 python3.13 -m venv .venv
@@ -60,13 +60,29 @@ python data/download.py --check
 ./reproduce.sh report
 ```
 
-Check the release hashes **before** regeneration. The report verifies the published trial files, recomputes statistics and rebuilds tables and figures in place. Graphics metadata and font rendering can vary by environment. This step needs no R installation, refitting or new searches.
+Check the release hashes **before** regeneration. `./reproduce.sh report` accepts the published pseudonymized trial files directly. It verifies the inputs, recomputes statistics and rebuilds tables and figures in place. Graphics metadata and font rendering can vary by environment. This step needs no R installation, refitting or new searches.
 
 ```bash
 ./reproduce.sh statistics    # validate both analyses and recompute paired statistics
 ./reproduce.sh tables        # rebuild LaTeX rows
 ./reproduce.sh figures       # regenerate plot inputs, PDF and SVG files
 ```
+
+### Check the included data without training
+
+```bash
+./reproduce.sh preprocess
+./reproduce.sh full --plan
+```
+
+For COMPAS and Give Me Some Credit, preprocessing checks the included CSVs and rebuilds missing exports from the raw data and frozen pipelines. Run `./reproduce.sh preprocess --dataset compas` or `./reproduce.sh preprocess --dataset give_me_some_credit` to check just one. The plan prints counts without launching searches.
+
+| Dataset | Encoded rows | Train | Validation | Test | Selected test cases |
+|---|---:|---:|---:|---:|---:|
+| Adult Income | 48,842 | 28,490 | 4,071 | 16,281 | 40 |
+| South German Credit | 1,000 | 700 | 100 | 200 | 36 |
+| COMPAS | 6,172 | 4,319 | 618 | 1,235 | 40 |
+| Give Me Some Credit | 149,730 | 104,813 | 14,970 | 29,947 | 40 |
 
 ### Prepare for local execution
 
@@ -75,8 +91,6 @@ For the full test suite and new searches, install Git, curl and R 4.5.x or 4.6.x
 ```bash
 ./reproduce.sh setup
 ./reproduce.sh test
-./reproduce.sh preprocess                     # all four datasets and model summaries
-./reproduce.sh full --plan                    # counts only
 ./reproduce.sh full --sample                  # four variants on synthetic inputs
 ```
 
@@ -86,7 +100,6 @@ Local summaries go to `inputs/tables/` to preserve the published validation and 
 
 ```bash
 python data/download.py                       # optional, restore missing raw inputs
-./reproduce.sh preprocess --dataset adult     # optional, prepare one dataset
 ./reproduce.sh train --jobs 3                 # optional, independent refits in models/refit/
 ```
 

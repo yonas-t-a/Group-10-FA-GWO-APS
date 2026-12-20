@@ -2,6 +2,7 @@
 
 import argparse
 
+import joblib
 import numpy as np
 import pandas as pd
 
@@ -154,6 +155,43 @@ def validation_scores(name, observed):
     return reference
 
 
+def export_benchmark(name, frame, split, models, held):
+    """Rebuild the flat release files from the verified models and held-out cohort."""
+    features = frame.drop(columns="target")
+    transformer = models["lr"][0]
+    columns = transformer.get_feature_names_out()
+    encoded = transformer.transform(features)
+    other = models["mlp"][0]
+    np.testing.assert_array_equal(columns, other.get_feature_names_out())
+    np.testing.assert_allclose(encoded, other.transform(features), rtol=0, atol=1e-12)
+    require(np.isfinite(encoded).all(), f"Nonfinite encoded values for {name}")
+    processed = pd.DataFrame(encoded, index=frame.index, columns=columns)
+    processed["target"] = frame.target
+
+    fields = list(frame.columns)
+    for family in models:
+        fields.extend([f"{family}_prediction", f"{family}_probability_favorable"])
+    files = {
+        DATA / "processed" / f"{name}.csv": processed,
+        DATA / "splits" / f"{name}_test.csv": frame.loc[split.eq("test")],
+        DATA / "factual_instances" / f"{name}_factual.csv": held[fields],
+    }
+    for path, table in files.items():
+        if path.exists():
+            # Validate existing exports without rewriting platform-dependent last digits.
+            saved = pd.read_csv(
+                path, index_col="instance_id", float_precision="round_trip"
+            )
+            pd.testing.assert_frame_equal(
+                saved, table, rtol=0, atol=1e-12, obj=str(path)
+            )
+        else:
+            save_csv(table.reset_index(), path)
+    path = DATA / "processed" / f"{name}_transformer.joblib"
+    if not path.exists():
+        joblib.dump(transformer, path)
+
+
 def prepare(name):
     verify([name])
     frame = records(name)
@@ -172,7 +210,9 @@ def prepare(name):
             float_precision="round_trip",
         )
         fields = list(ds.g.names)
-        if cohort == "development":
+        if cohort == "experimental":
+            held = facts
+        else:
             scores = [f"{f}_probability_favorable" for f in models]
             facts[scores] = validation_scores(name, facts[scores])
             fields.extend(scores)
@@ -182,6 +222,8 @@ def prepare(name):
         dict(specs=ds.g.specs, protected=ds.protected, config=ds.config),
     )
     verify([name], prepared=True)
+    if name in NEW:
+        export_benchmark(name, frame, split, models, held)
     print(name, counts["experimental"], "held-out factuals verified")
     return summaries(ds, frame, split, counts, models)
 
