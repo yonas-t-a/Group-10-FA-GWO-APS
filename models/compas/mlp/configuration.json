@@ -1,0 +1,843 @@
+{
+  "dataset": "compas",
+  "classifier": "mlp",
+  "grid": {
+    "seed": 42,
+    "threshold": 0.5,
+    "selection": "highest validation ROC-AUC among converged candidates, then grid order",
+    "lr": {
+      "C": [
+        0.01,
+        0.03,
+        0.1,
+        1.0,
+        10.0
+      ],
+      "max_iter": 1000
+    },
+    "mlp": {
+      "hidden_layer_sizes": [
+        [
+          16
+        ],
+        [
+          32
+        ],
+        [
+          64,
+          32
+        ],
+        [
+          128,
+          64
+        ]
+      ],
+      "alpha": [
+        1e-05,
+        0.0001,
+        0.001
+      ],
+      "max_iter": 500,
+      "batch_size": 64,
+      "n_iter_no_change": 20
+    }
+  },
+  "seed": 42,
+  "threshold": 0.5,
+  "input_features": [
+    "age",
+    "sex",
+    "race",
+    "priors_count",
+    "juv_fel_count",
+    "juv_misd_count",
+    "juv_other_count",
+    "c_charge_degree"
+  ],
+  "encoded_features": [
+    "numeric__age",
+    "numeric__priors_count",
+    "numeric__juv_fel_count",
+    "numeric__juv_misd_count",
+    "numeric__juv_other_count",
+    "categorical__sex_Female",
+    "categorical__sex_Male",
+    "categorical__race_African-American",
+    "categorical__race_Asian",
+    "categorical__race_Caucasian",
+    "categorical__race_Hispanic",
+    "categorical__race_Native American",
+    "categorical__race_Other",
+    "categorical__c_charge_degree_F",
+    "categorical__c_charge_degree_M"
+  ],
+  "favourable": 1,
+  "original_adverse_label": 1,
+  "training_sha256": "973371a1c2eb88255864ca2a04cfb195e9d427c4c8cf12b66ec7d502d018f58f",
+  "model_sha256": "8a6ca1db2639f56a2505c6519b7de9ae4940adc3469d846a370cf2639a78953e",
+  "sklearn_version": "1.6.1",
+  "numpy_version": "2.1.3",
+  "loading_seconds": 0.4494729819998611,
+  "preprocessing_seconds": 0.07316044999970472,
+  "selected_index": 0,
+  "trials": [
+    {
+      "parameters": {
+        "activation": "relu",
+        "alpha": 1e-05,
+        "batch_size": 64,
+        "beta_1": 0.9,
+        "beta_2": 0.999,
+        "early_stopping": false,
+        "epsilon": 1e-08,
+        "hidden_layer_sizes": [
+          16
+        ],
+        "learning_rate": "constant",
+        "learning_rate_init": 0.001,
+        "max_fun": 15000,
+        "max_iter": 500,
+        "momentum": 0.9,
+        "n_iter_no_change": 20,
+        "nesterovs_momentum": true,
+        "power_t": 0.5,
+        "random_state": 42,
+        "shuffle": true,
+        "solver": "adam",
+        "tol": 0.0001,
+        "validation_fraction": 0.1,
+        "verbose": false,
+        "warm_start": false
+      },
+      "fit_seconds": 9.806226585998957,
+      "iterations": 152,
+      "converged": true,
+      "warnings": [],
+      "validation": {
+        "accuracy": 0.7038834951456311,
+        "balanced_accuracy": 0.6959618572922057,
+        "roc_auc": 0.7637728755926798,
+        "confusion_matrix": [
+          [
+            171,
+            110
+          ],
+          [
+            73,
+            264
+          ]
+        ],
+        "precision": 0.7058823529411765,
+        "recall": 0.7833827893175074,
+        "f1": 0.7426160337552743,
+        "pr_auc": 0.7731989187934611,
+        "average_precision": 0.7738009478183052,
+        "adverse_precision": 0.7008196721311475,
+        "adverse_recall": 0.608540925266904,
+        "adverse_f1": 0.6514285714285715,
+        "adverse_pr_auc": 0.7287640275988123,
+        "adverse_average_precision": 0.7293660394300687
+      }
+    },
+    {
+      "parameters": {
+        "activation": "relu",
+        "alpha": 0.0001,
+        "batch_size": 64,
+        "beta_1": 0.9,
+        "beta_2": 0.999,
+        "early_stopping": false,
+        "epsilon": 1e-08,
+        "hidden_layer_sizes": [
+          16
+        ],
+        "learning_rate": "constant",
+        "learning_rate_init": 0.001,
+        "max_fun": 15000,
+        "max_iter": 500,
+        "momentum": 0.9,
+        "n_iter_no_change": 20,
+        "nesterovs_momentum": true,
+        "power_t": 0.5,
+        "random_state": 42,
+        "shuffle": true,
+        "solver": "adam",
+        "tol": 0.0001,
+        "validation_fraction": 0.1,
+        "verbose": false,
+        "warm_start": false
+      },
+      "fit_seconds": 19.421649466999952,
+      "iterations": 218,
+      "converged": true,
+      "warnings": [],
+      "validation": {
+        "accuracy": 0.7022653721682848,
+        "balanced_accuracy": 0.6962522571992777,
+        "roc_auc": 0.7632131957717773,
+        "confusion_matrix": [
+          [
+            177,
+            104
+          ],
+          [
+            80,
+            257
+          ]
+        ],
+        "precision": 0.7119113573407202,
+        "recall": 0.7626112759643917,
+        "f1": 0.7363896848137536,
+        "pr_auc": 0.7728299089329782,
+        "average_precision": 0.7734559209139454,
+        "adverse_precision": 0.688715953307393,
+        "adverse_recall": 0.6298932384341637,
+        "adverse_f1": 0.6579925650557621,
+        "adverse_pr_auc": 0.7297897413707004,
+        "adverse_average_precision": 0.7303733673883336
+      }
+    },
+    {
+      "parameters": {
+        "activation": "relu",
+        "alpha": 0.001,
+        "batch_size": 64,
+        "beta_1": 0.9,
+        "beta_2": 0.999,
+        "early_stopping": false,
+        "epsilon": 1e-08,
+        "hidden_layer_sizes": [
+          16
+        ],
+        "learning_rate": "constant",
+        "learning_rate_init": 0.001,
+        "max_fun": 15000,
+        "max_iter": 500,
+        "momentum": 0.9,
+        "n_iter_no_change": 20,
+        "nesterovs_momentum": true,
+        "power_t": 0.5,
+        "random_state": 42,
+        "shuffle": true,
+        "solver": "adam",
+        "tol": 0.0001,
+        "validation_fraction": 0.1,
+        "verbose": false,
+        "warm_start": false
+      },
+      "fit_seconds": 13.465879518000293,
+      "iterations": 152,
+      "converged": true,
+      "warnings": [],
+      "validation": {
+        "accuracy": 0.7038834951456311,
+        "balanced_accuracy": 0.6959618572922057,
+        "roc_auc": 0.7637200756095757,
+        "confusion_matrix": [
+          [
+            171,
+            110
+          ],
+          [
+            73,
+            264
+          ]
+        ],
+        "precision": 0.7058823529411765,
+        "recall": 0.7833827893175074,
+        "f1": 0.7426160337552743,
+        "pr_auc": 0.7731599239764118,
+        "average_precision": 0.7737469836135606,
+        "adverse_precision": 0.7008196721311475,
+        "adverse_recall": 0.608540925266904,
+        "adverse_f1": 0.6514285714285715,
+        "adverse_pr_auc": 0.7296049562830969,
+        "adverse_average_precision": 0.7301972376384531
+      }
+    },
+    {
+      "parameters": {
+        "activation": "relu",
+        "alpha": 1e-05,
+        "batch_size": 64,
+        "beta_1": 0.9,
+        "beta_2": 0.999,
+        "early_stopping": false,
+        "epsilon": 1e-08,
+        "hidden_layer_sizes": [
+          32
+        ],
+        "learning_rate": "constant",
+        "learning_rate_init": 0.001,
+        "max_fun": 15000,
+        "max_iter": 500,
+        "momentum": 0.9,
+        "n_iter_no_change": 20,
+        "nesterovs_momentum": true,
+        "power_t": 0.5,
+        "random_state": 42,
+        "shuffle": true,
+        "solver": "adam",
+        "tol": 0.0001,
+        "validation_fraction": 0.1,
+        "verbose": false,
+        "warm_start": false
+      },
+      "fit_seconds": 24.691759426001227,
+      "iterations": 265,
+      "converged": true,
+      "warnings": [],
+      "validation": {
+        "accuracy": 0.6957928802588996,
+        "balanced_accuracy": 0.6903175390983876,
+        "roc_auc": 0.7540576787015428,
+        "confusion_matrix": [
+          [
+            177,
+            104
+          ],
+          [
+            84,
+            253
+          ]
+        ],
+        "precision": 0.7086834733893558,
+        "recall": 0.7507418397626113,
+        "f1": 0.729106628242075,
+        "pr_auc": 0.7685844263769666,
+        "average_precision": 0.7692635653888593,
+        "adverse_precision": 0.6781609195402298,
+        "adverse_recall": 0.6298932384341637,
+        "adverse_f1": 0.6531365313653137,
+        "adverse_pr_auc": 0.7124971718248763,
+        "adverse_average_precision": 0.7133104615369175
+      }
+    },
+    {
+      "parameters": {
+        "activation": "relu",
+        "alpha": 0.0001,
+        "batch_size": 64,
+        "beta_1": 0.9,
+        "beta_2": 0.999,
+        "early_stopping": false,
+        "epsilon": 1e-08,
+        "hidden_layer_sizes": [
+          32
+        ],
+        "learning_rate": "constant",
+        "learning_rate_init": 0.001,
+        "max_fun": 15000,
+        "max_iter": 500,
+        "momentum": 0.9,
+        "n_iter_no_change": 20,
+        "nesterovs_momentum": true,
+        "power_t": 0.5,
+        "random_state": 42,
+        "shuffle": true,
+        "solver": "adam",
+        "tol": 0.0001,
+        "validation_fraction": 0.1,
+        "verbose": false,
+        "warm_start": false
+      },
+      "fit_seconds": 21.233279430998664,
+      "iterations": 265,
+      "converged": true,
+      "warnings": [],
+      "validation": {
+        "accuracy": 0.6990291262135923,
+        "balanced_accuracy": 0.6929892182434502,
+        "roc_auc": 0.7559479180966662,
+        "confusion_matrix": [
+          [
+            176,
+            105
+          ],
+          [
+            81,
+            256
+          ]
+        ],
+        "precision": 0.7091412742382271,
+        "recall": 0.7596439169139466,
+        "f1": 0.7335243553008596,
+        "pr_auc": 0.768181501740109,
+        "average_precision": 0.7691521098310807,
+        "adverse_precision": 0.6848249027237354,
+        "adverse_recall": 0.6263345195729537,
+        "adverse_f1": 0.654275092936803,
+        "adverse_pr_auc": 0.7137599549498432,
+        "adverse_average_precision": 0.71455009245511
+      }
+    },
+    {
+      "parameters": {
+        "activation": "relu",
+        "alpha": 0.001,
+        "batch_size": 64,
+        "beta_1": 0.9,
+        "beta_2": 0.999,
+        "early_stopping": false,
+        "epsilon": 1e-08,
+        "hidden_layer_sizes": [
+          32
+        ],
+        "learning_rate": "constant",
+        "learning_rate_init": 0.001,
+        "max_fun": 15000,
+        "max_iter": 500,
+        "momentum": 0.9,
+        "n_iter_no_change": 20,
+        "nesterovs_momentum": true,
+        "power_t": 0.5,
+        "random_state": 42,
+        "shuffle": true,
+        "solver": "adam",
+        "tol": 0.0001,
+        "validation_fraction": 0.1,
+        "verbose": false,
+        "warm_start": false
+      },
+      "fit_seconds": 18.348983898998995,
+      "iterations": 265,
+      "converged": true,
+      "warnings": [],
+      "validation": {
+        "accuracy": 0.6893203883495146,
+        "balanced_accuracy": 0.6837914611867324,
+        "roc_auc": 0.7568243978161927,
+        "confusion_matrix": [
+          [
+            175,
+            106
+          ],
+          [
+            86,
+            251
+          ]
+        ],
+        "precision": 0.7030812324929971,
+        "recall": 0.744807121661721,
+        "f1": 0.723342939481268,
+        "pr_auc": 0.770218243651246,
+        "average_precision": 0.7708164212491111,
+        "adverse_precision": 0.6704980842911877,
+        "adverse_recall": 0.6227758007117438,
+        "adverse_f1": 0.6457564575645757,
+        "adverse_pr_auc": 0.7168976745975006,
+        "adverse_average_precision": 0.7176818838704028
+      }
+    },
+    {
+      "parameters": {
+        "activation": "relu",
+        "alpha": 1e-05,
+        "batch_size": 64,
+        "beta_1": 0.9,
+        "beta_2": 0.999,
+        "early_stopping": false,
+        "epsilon": 1e-08,
+        "hidden_layer_sizes": [
+          64,
+          32
+        ],
+        "learning_rate": "constant",
+        "learning_rate_init": 0.001,
+        "max_fun": 15000,
+        "max_iter": 500,
+        "momentum": 0.9,
+        "n_iter_no_change": 20,
+        "nesterovs_momentum": true,
+        "power_t": 0.5,
+        "random_state": 42,
+        "shuffle": true,
+        "solver": "adam",
+        "tol": 0.0001,
+        "validation_fraction": 0.1,
+        "verbose": false,
+        "warm_start": false
+      },
+      "fit_seconds": 62.669230938998226,
+      "iterations": 447,
+      "converged": true,
+      "warnings": [],
+      "validation": {
+        "accuracy": 0.6634304207119741,
+        "balanced_accuracy": 0.6570957897293472,
+        "roc_auc": 0.6994624961720013,
+        "confusion_matrix": [
+          [
+            165,
+            116
+          ],
+          [
+            92,
+            245
+          ]
+        ],
+        "precision": 0.6786703601108033,
+        "recall": 0.7270029673590505,
+        "f1": 0.7020057306590258,
+        "pr_auc": 0.6931791546877366,
+        "average_precision": 0.6948249448634038,
+        "adverse_precision": 0.642023346303502,
+        "adverse_recall": 0.5871886120996441,
+        "adverse_f1": 0.6133828996282528,
+        "adverse_pr_auc": 0.6531766979609468,
+        "adverse_average_precision": 0.6547433676044989
+      }
+    },
+    {
+      "parameters": {
+        "activation": "relu",
+        "alpha": 0.0001,
+        "batch_size": 64,
+        "beta_1": 0.9,
+        "beta_2": 0.999,
+        "early_stopping": false,
+        "epsilon": 1e-08,
+        "hidden_layer_sizes": [
+          64,
+          32
+        ],
+        "learning_rate": "constant",
+        "learning_rate_init": 0.001,
+        "max_fun": 15000,
+        "max_iter": 500,
+        "momentum": 0.9,
+        "n_iter_no_change": 20,
+        "nesterovs_momentum": true,
+        "power_t": 0.5,
+        "random_state": 42,
+        "shuffle": true,
+        "solver": "adam",
+        "tol": 0.0001,
+        "validation_fraction": 0.1,
+        "verbose": false,
+        "warm_start": false
+      },
+      "fit_seconds": 54.60295845499786,
+      "iterations": 437,
+      "converged": true,
+      "warnings": [],
+      "validation": {
+        "accuracy": 0.6634304207119741,
+        "balanced_accuracy": 0.6559130701078175,
+        "roc_auc": 0.6983642565234379,
+        "confusion_matrix": [
+          [
+            161,
+            120
+          ],
+          [
+            88,
+            249
+          ]
+        ],
+        "precision": 0.6747967479674797,
+        "recall": 0.7388724035608308,
+        "f1": 0.7053824362606232,
+        "pr_auc": 0.7012464648800645,
+        "average_precision": 0.7027818402743882,
+        "adverse_precision": 0.6465863453815262,
+        "adverse_recall": 0.5729537366548043,
+        "adverse_f1": 0.6075471698113207,
+        "adverse_pr_auc": 0.647406269085754,
+        "adverse_average_precision": 0.6490362379291222
+      }
+    },
+    {
+      "parameters": {
+        "activation": "relu",
+        "alpha": 0.001,
+        "batch_size": 64,
+        "beta_1": 0.9,
+        "beta_2": 0.999,
+        "early_stopping": false,
+        "epsilon": 1e-08,
+        "hidden_layer_sizes": [
+          64,
+          32
+        ],
+        "learning_rate": "constant",
+        "learning_rate_init": 0.001,
+        "max_fun": 15000,
+        "max_iter": 500,
+        "momentum": 0.9,
+        "n_iter_no_change": 20,
+        "nesterovs_momentum": true,
+        "power_t": 0.5,
+        "random_state": 42,
+        "shuffle": true,
+        "solver": "adam",
+        "tol": 0.0001,
+        "validation_fraction": 0.1,
+        "verbose": false,
+        "warm_start": false
+      },
+      "fit_seconds": 56.22816894100106,
+      "iterations": 447,
+      "converged": true,
+      "warnings": [],
+      "validation": {
+        "accuracy": 0.6699029126213593,
+        "balanced_accuracy": 0.6642132274517671,
+        "roc_auc": 0.7006452157935309,
+        "confusion_matrix": [
+          [
+            169,
+            112
+          ],
+          [
+            92,
+            245
+          ]
+        ],
+        "precision": 0.6862745098039216,
+        "recall": 0.7270029673590505,
+        "f1": 0.7060518731988472,
+        "pr_auc": 0.7058240060139205,
+        "average_precision": 0.7070937803341009,
+        "adverse_precision": 0.6475095785440613,
+        "adverse_recall": 0.6014234875444839,
+        "adverse_f1": 0.6236162361623616,
+        "adverse_pr_auc": 0.6595688730247875,
+        "adverse_average_precision": 0.6609578896009584
+      }
+    },
+    {
+      "parameters": {
+        "activation": "relu",
+        "alpha": 1e-05,
+        "batch_size": 64,
+        "beta_1": 0.9,
+        "beta_2": 0.999,
+        "early_stopping": false,
+        "epsilon": 1e-08,
+        "hidden_layer_sizes": [
+          128,
+          64
+        ],
+        "learning_rate": "constant",
+        "learning_rate_init": 0.001,
+        "max_fun": 15000,
+        "max_iter": 500,
+        "momentum": 0.9,
+        "n_iter_no_change": 20,
+        "nesterovs_momentum": true,
+        "power_t": 0.5,
+        "random_state": 42,
+        "shuffle": true,
+        "solver": "adam",
+        "tol": 0.0001,
+        "validation_fraction": 0.1,
+        "verbose": false,
+        "warm_start": false
+      },
+      "fit_seconds": 72.92891241599864,
+      "iterations": 387,
+      "converged": true,
+      "warnings": [],
+      "validation": {
+        "accuracy": 0.6553398058252428,
+        "balanced_accuracy": 0.6479033126709399,
+        "roc_auc": 0.6970125769559754,
+        "confusion_matrix": [
+          [
+            159,
+            122
+          ],
+          [
+            91,
+            246
+          ]
+        ],
+        "precision": 0.6684782608695652,
+        "recall": 0.7299703264094956,
+        "f1": 0.6978723404255319,
+        "pr_auc": 0.693811591318045,
+        "average_precision": 0.6960544135834864,
+        "adverse_precision": 0.636,
+        "adverse_recall": 0.5658362989323843,
+        "adverse_f1": 0.5988700564971752,
+        "adverse_pr_auc": 0.6584795158662762,
+        "adverse_average_precision": 0.6610946079479316
+      }
+    },
+    {
+      "parameters": {
+        "activation": "relu",
+        "alpha": 0.0001,
+        "batch_size": 64,
+        "beta_1": 0.9,
+        "beta_2": 0.999,
+        "early_stopping": false,
+        "epsilon": 1e-08,
+        "hidden_layer_sizes": [
+          128,
+          64
+        ],
+        "learning_rate": "constant",
+        "learning_rate_init": 0.001,
+        "max_fun": 15000,
+        "max_iter": 500,
+        "momentum": 0.9,
+        "n_iter_no_change": 20,
+        "nesterovs_momentum": true,
+        "power_t": 0.5,
+        "random_state": 42,
+        "shuffle": true,
+        "solver": "adam",
+        "tol": 0.0001,
+        "validation_fraction": 0.1,
+        "verbose": false,
+        "warm_start": false
+      },
+      "fit_seconds": 65.42542885299918,
+      "iterations": 355,
+      "converged": true,
+      "warnings": [],
+      "validation": {
+        "accuracy": 0.6650485436893204,
+        "balanced_accuracy": 0.6565097099168928,
+        "roc_auc": 0.715936090900451,
+        "confusion_matrix": [
+          [
+            158,
+            123
+          ],
+          [
+            84,
+            253
+          ]
+        ],
+        "precision": 0.6728723404255319,
+        "recall": 0.7507418397626113,
+        "f1": 0.7096774193548387,
+        "pr_auc": 0.7075859181989931,
+        "average_precision": 0.7101009966651879,
+        "adverse_precision": 0.6528925619834711,
+        "adverse_recall": 0.5622775800711743,
+        "adverse_f1": 0.6042065009560229,
+        "adverse_pr_auc": 0.6804571326653164,
+        "adverse_average_precision": 0.6820829585844175
+      }
+    },
+    {
+      "parameters": {
+        "activation": "relu",
+        "alpha": 0.001,
+        "batch_size": 64,
+        "beta_1": 0.9,
+        "beta_2": 0.999,
+        "early_stopping": false,
+        "epsilon": 1e-08,
+        "hidden_layer_sizes": [
+          128,
+          64
+        ],
+        "learning_rate": "constant",
+        "learning_rate_init": 0.001,
+        "max_fun": 15000,
+        "max_iter": 500,
+        "momentum": 0.9,
+        "n_iter_no_change": 20,
+        "nesterovs_momentum": true,
+        "power_t": 0.5,
+        "random_state": 42,
+        "shuffle": true,
+        "solver": "adam",
+        "tol": 0.0001,
+        "validation_fraction": 0.1,
+        "verbose": false,
+        "warm_start": false
+      },
+      "fit_seconds": 61.33993205400111,
+      "iterations": 355,
+      "converged": true,
+      "warnings": [],
+      "validation": {
+        "accuracy": 0.6747572815533981,
+        "balanced_accuracy": 0.6677772263112876,
+        "roc_auc": 0.7103920926745303,
+        "confusion_matrix": [
+          [
+            166,
+            115
+          ],
+          [
+            86,
+            251
+          ]
+        ],
+        "precision": 0.6857923497267759,
+        "recall": 0.744807121661721,
+        "f1": 0.7140825035561877,
+        "pr_auc": 0.7083179355712983,
+        "average_precision": 0.7107412492940962,
+        "adverse_precision": 0.6587301587301587,
+        "adverse_recall": 0.5907473309608541,
+        "adverse_f1": 0.6228893058161351,
+        "adverse_pr_auc": 0.6682535675079876,
+        "adverse_average_precision": 0.6696396591722659
+      }
+    }
+  ],
+  "parameters": {
+    "activation": "relu",
+    "alpha": 1e-05,
+    "batch_size": 64,
+    "beta_1": 0.9,
+    "beta_2": 0.999,
+    "early_stopping": false,
+    "epsilon": 1e-08,
+    "hidden_layer_sizes": [
+      16
+    ],
+    "learning_rate": "constant",
+    "learning_rate_init": 0.001,
+    "max_fun": 15000,
+    "max_iter": 500,
+    "momentum": 0.9,
+    "n_iter_no_change": 20,
+    "nesterovs_momentum": true,
+    "power_t": 0.5,
+    "random_state": 42,
+    "shuffle": true,
+    "solver": "adam",
+    "tol": 0.0001,
+    "validation_fraction": 0.1,
+    "verbose": false,
+    "warm_start": false
+  },
+  "fit_seconds": 9.806226585998957,
+  "iterations": 152,
+  "converged": true,
+  "warnings": [],
+  "validation": {
+    "accuracy": 0.7038834951456311,
+    "balanced_accuracy": 0.6959618572922057,
+    "roc_auc": 0.7637728755926798,
+    "confusion_matrix": [
+      [
+        171,
+        110
+      ],
+      [
+        73,
+        264
+      ]
+    ],
+    "precision": 0.7058823529411765,
+    "recall": 0.7833827893175074,
+    "f1": 0.7426160337552743,
+    "pr_auc": 0.7731989187934611,
+    "average_precision": 0.7738009478183052,
+    "adverse_precision": 0.7008196721311475,
+    "adverse_recall": 0.608540925266904,
+    "adverse_f1": 0.6514285714285715,
+    "adverse_pr_auc": 0.7287640275988123,
+    "adverse_average_precision": 0.7293660394300687
+  }
+}

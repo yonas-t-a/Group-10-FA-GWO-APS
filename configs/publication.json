@@ -1,0 +1,81 @@
+{
+  "protocol_id": "d8f347f8820f30ff907ea60446a9e55b1312ff7aed614240e1abd0460688c10b",
+  "reference": "b5246621ccd225637b87657d4f7d05e00a5017cf098c3d5838cc805dfc054ac5",
+  "main_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "ablation_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "methods": [
+    "FA-GWO-APS",
+    "NICE",
+    "DiCE-G",
+    "Wachter",
+    "MOC"
+  ],
+  "deterministic": [
+    "NICE"
+  ],
+  "models": [
+    "lr",
+    "mlp"
+  ],
+  "counts": {
+    "adult": 40,
+    "german_credit": 36,
+    "compas": 40,
+    "give_me_some_credit": 40
+  },
+  "budget": 7500,
+  "moc_duration_sha256": "9f3c30602b326c01577dc6040c919807bc0733b39b9468b12939343e6945f60a",
+  "cohorts": {
+    "adult": "ba8e952cef653f79b514619e3a8ce29aa24fc29eea10ed42cbde0040ccadcaa5",
+    "german_credit": "45522e0c53f9025b80e3abcc12d738d3d0ea3ed73af1dd8ecca31ae859d8e62b",
+    "compas": "8d15d95e7f3eb6b960dd4f895e6eff611cd8152dc879a394ac26b3132057d708",
+    "give_me_some_credit": "e5d3fa3b2cdc38e70abf61538f1c79842a64bfe9d173c30e91ff929b0359b8d5"
+  }
+}

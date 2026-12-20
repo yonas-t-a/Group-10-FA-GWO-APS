@@ -1,0 +1,18 @@
+{
+  "version": "p4-development-1",
+  "datasets": ["adult","german_credit","give_me_some_credit","loan_scm","compas"],
+  "classifiers": ["lr","mlp"],
+  "cohort": "development",
+  "order": "first rows in the frozen validation manifests",
+  "stages": {"1":{"people":3,"seeds":[1,2,3],"budget":250},"2":{"people":5,"seeds":[1,2,3,4,5],"budget":250}},
+  "structural": "one fixed-domain verification per COMPAS factual and classifier, no tuning",
+  "rank": [["success_pct","max"],["validity_pct","max"],["changed","min"],["minimal_pct","max"],["gower","min"],["mad","min"],["knn","min"],["lof","min"],["queries","min"],["generation_s","min"]],
+  "quality": "all configurations in the group must succeed on the same factual, classifier and seed, omit conditions without common support",
+  "aggregation": "equal dataset-classifier means including supplementary Loan, excluding structural COMPAS. Lexicographic priority, then prefer reference and configuration ID on exact ties",
+  "stage2": "reference and highest ranked nonreference in each group. Reuse the identical nested trials",
+  "joint": "union of four best nonreference changes, plus union of best two by Stage 1 matched rank against reference. Compare with reference on Stage 2",
+  "nice": "one deterministic sparseness run per person and classifier",
+  "checkpoint_seconds": 900,
+  "checkpoint_batch": 50,
+  "max_attempts": 2
+}

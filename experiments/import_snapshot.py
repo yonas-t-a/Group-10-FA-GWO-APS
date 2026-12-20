@@ -1,127 +1,134 @@
-"""Import a read-only point-in-time copy of canonical held-out trial checkpoints."""
+"""Validate both complete publication tables before writing any per-seed results."""
 
 import argparse
-import csv
 import hashlib
-import json
-import time
-from collections import Counter, defaultdict
-from datetime import datetime, timezone
 from pathlib import Path
 
-from src.utils.records import CONFIG, ROOT, VARIANTS, flatten, result_path, write_rows
+import pandas as pd
+
+from experiments.phase5 import CAP, COUNTS, FULL, QUALITY, require
+from experiments.report_data import (
+    NAMES,
+    RELEASE,
+    RESULTS,
+    assignment,
+    blocks,
+    columns,
+    filename,
+    save_csv,
+)
 
 
-def import_snapshot(project, extension, target):
-    cutoff = time.time_ns()
-    groups = defaultdict(dict)
-    counts = Counter()
-    facts = {}
-    for d in CONFIG["datasets"]:
-        with (ROOT / f"data/factual_instances/{d}_factual.csv").open() as f:
-            facts[d] = [r["instance_id"] for r in csv.DictReader(f)]
-        with (ROOT / f"data/splits/{d}.csv").open() as f:
-            test = {r["instance_id"] for r in csv.DictReader(f) if r["split"] == "test"}
-        assert len(set(facts[d])) == len(facts[d]) and set(facts[d]) <= test
-    for source, base, fixed in (
-        (
-            "reserved_loan",
-            project / "results/loan_scm/reserved_evaluation/attempts",
-            "loan_scm",
-        ),
-        ("loan_main", extension / "loan_main/attempts", "loan_scm"),
-        ("loan_supplement", extension / "loan_supplement", None),
-        ("real_heldout", extension / "real_heldout", None),
-    ):
-        if not base.is_dir():
-            raise FileNotFoundError(base)
-        for d in [fixed] if fixed else CONFIG["datasets"]:
-            start = base if fixed else base / d
-            for f in CONFIG["classifiers"]:
-                for method in CONFIG["methods"] + VARIANTS:
-                    for condition in ("main", "diversity", "stability"):
-                        for path in (start / f / method / condition).glob("*.json"):
-                            if path.stat().st_mtime_ns > cutoff:
-                                continue
-                            i, seed = path.stem.rsplit("_", 1)
-                            seed = int(seed)
-                            pool = (
-                                facts[d][:3]
-                                if method in VARIANTS
-                                else facts[d][:10] if condition != "main" else facts[d]
-                            )
-                            r = json.loads(path.read_bytes())
-                            assert (
-                                i in pool
-                                and seed in CONFIG["planned_seeds"]
-                                and (method != "NICE" or seed == 1)
-                            ), path
-                            assert (
-                                r.get("dataset", d),
-                                r["model"],
-                                r["instance_id"],
-                                r["seed"],
-                                r["condition"],
-                                r["solver"],
-                            ) == (
-                                d,
-                                f,
-                                i,
-                                seed,
-                                condition,
-                                "FA-GWO-APS" if method in VARIANTS else method,
-                            ), path
-                            if condition != "stability":
-                                assert (
-                                    r["protocol"]["budget"]
-                                    == CONFIG["generation_budget"][d]
-                                    and r["protocol"]["threshold"] == 0.5
-                                ), path
-                            row = flatten(r, d, method)
-                            group = groups[
-                                result_path(target, d, f, method, condition, seed)
-                            ]
-                            if i in group:
-                                if row != group[i]:
-                                    raise ValueError(f"Conflicting checkpoints: {path}")
-                                continue
-                            group[i] = row
-                            counts[source] += 1
-    inventory = []
-    for path, rows in sorted(groups.items()):
-        first = next(iter(rows.values()))
-        ordered = [rows[i] for i in facts[first["dataset"]] if i in rows]
-        write_rows(path, ordered)
-        inventory.append(
-            {
-                k: first[k]
-                for k in ("dataset", "classifier", "method", "condition", "seed")
-            }
-            | dict(
-                file=str(path.relative_to(target)),
-                rows=len(rows),
-                sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+def read(path):
+    return pd.read_csv(path, float_precision="round_trip", low_memory=False)
+
+
+def validate(frame, stage):
+    require(
+        list(frame) == columns(stage) and frame.trial_id.is_unique,
+        "Schema or duplicate ID",
+    )
+    require(
+        frame.budget.eq(CAP).all()
+        and frame.queries.between(0, CAP).all()
+        and frame.verification_rows.ge(1).all()
+        and frame.generation_s.ge(0).all()
+        and frame.status.notna().all()
+        and not frame.status.eq("error").any(),
+        "Execution ledger",
+    )
+    fixed = frame.dataset.eq("compas")
+    require(
+        frame.structural.eq(fixed).all()
+        and frame.queries[fixed].eq(0).all()
+        and frame.status.eq("structural_infeasibility").eq(fixed).all(),
+        "Structural checks",
+    )
+    success = frame.validity_pct.eq(100) & frame.satisfaction_pct.eq(100)
+    require(
+        frame.success_pct.eq(100 * success).all()
+        and frame.satisfaction_pct.notna().eq(frame.returned.eq(1)).all()
+        and frame[[*QUALITY, "changed_pct"]].notna().eq(success, axis=0).all().all(),
+        "Inconsistent success or quality denominators",
+    )
+    for name, count in COUNTS.items():
+        people = frame.loc[frame.dataset.eq(name), "instance_id"].unique()
+        digest = hashlib.sha256("\n".join(sorted(people)).encode()).hexdigest()
+        require(
+            len(people) == count and digest == RELEASE["cohorts"][name],
+            "Unexpected factuals",
+        )
+    groups = frame.groupby(["dataset", "classifier", "method", "seed"], dropna=False)
+    expected = set(blocks(stage))
+    verified = {}
+    for (name, model, method, seed), part in groups:
+        block = name, model, method, None if pd.isna(seed) else int(seed)
+        require(
+            block in expected and (pd.isna(seed) or seed == int(seed)),
+            "Unexpected block",
+        )
+        expected.remove(block)
+        require(
+            len(part) == COUNTS[name] and part.instance_id.is_unique, "Incomplete block"
+        )
+        for row in part.itertuples():
+            job = assignment(name, model, row.instance_id, 0, method, block[-1])
+            require(
+                all(
+                    getattr(row, k) == job[k]
+                    for k in ("model_id", "protocol_id", "configuration_id", "trial_id")
+                ),
+                "Identity mismatch",
             )
-        )
-    write_rows(target / "evidence/inventory.csv", inventory)
-    stamp = datetime.fromtimestamp(cutoff / 1e9, timezone.utc).isoformat(
-        timespec="seconds"
+        verified[block] = part
+    require(not expected, f"Missing {len(expected)} blocks")
+    return verified
+
+
+def collect(source=None):
+    tables = {}
+    grouped = {}
+    for stage, name in NAMES.items():
+        if source:
+            frame = read(source / name)
+        else:
+            parts = []
+            for block in blocks(stage):
+                part = read(filename(stage, *block))
+                require(list(part) == columns(stage), "Unexpected column order")
+                dataset, model, method, seed = block
+                require(
+                    part.dataset.eq(dataset).all()
+                    and part.classifier.eq(model).all()
+                    and part.method.eq(method).all()
+                    and (
+                        part.seed.isna() if seed is None else part.seed.eq(seed)
+                    ).all(),
+                    f"Wrong file contents for {block}",
+                )
+                parts.append(part)
+            frame = pd.concat(parts, ignore_index=True)
+        grouped[stage] = validate(frame, stage)
+        tables[stage] = frame
+    main, ablation = tables["main"], tables["ablation"]
+    controls = main[main.method.eq(FULL) & main.seed.isin(RELEASE["ablation_seeds"])]
+    repeated = ablation[ablation.method.eq(FULL)][columns("main")]
+    pd.testing.assert_frame_equal(
+        controls.set_index("trial_id").sort_index(),
+        repeated.set_index("trial_id").sort_index(),
+        check_dtype=False,
+        check_exact=True,
     )
-    (target / "evidence/snapshot.json").write_text(
-        json.dumps(
-            dict(cutoff_utc=stamp, unique_trials=sum(counts.values()), sources=counts),
-            indent=2,
-        )
-        + "\n"
-    )
-    print(stamp, dict(counts), len(inventory), "per-seed files")
+    for stage, frame in tables.items():
+        if source:
+            for block, part in grouped[stage].items():
+                save_csv(part, filename(stage, *block))
+        save_csv(frame, RESULTS / "statistics" / NAMES[stage])
+        print(stage, len(frame), "records verified in", len(grouped[stage]), "blocks")
+    print(len(controls), "identical controls reused")
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description=__doc__)
-    for flag in ("project", "extension", "output"):
-        ap.add_argument("--" + flag, type=Path, required=True)
-    args = ap.parse_args()
-    if any(args.output.glob("main/*.csv")):
-        ap.error("Choose an empty snapshot destination.")
-    import_snapshot(args.project, args.extension, args.output)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("statistics_directory", type=Path, nargs="?")
+    collect(parser.parse_args().statistics_directory)

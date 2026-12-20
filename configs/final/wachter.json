@@ -1,0 +1,35 @@
+{
+  "version": "weighted-development-v1",
+  "method": "Wachter",
+  "source": "mixed-mad-v1",
+  "provenance": [
+    {
+      "method": "Wachter",
+      "source": "https://arxiv.org/abs/1711.00399",
+      "revision": "paper equations 2–4",
+      "version": "mixed-mad-v1",
+      "license": "independent project code",
+      "dependencies": "numpy pandas",
+      "integration": "Mixed-type finite differences, legal discrete alternatives and multiplicative penalty bracketing."
+    }
+  ],
+  "configuration": "Wachter-stronger",
+  "budget": 7500,
+  "parameters": {
+    "penalty": 10.0,
+    "factor": 5.0,
+    "target": 1.0,
+    "learning_rate": 0.05,
+    "step": 0.02,
+    "iterations": 40,
+    "penalty_steps": 8,
+    "restarts": 1,
+    "tolerance": 1e-08
+  },
+  "stochastic": true,
+  "integration": "Mixed MAD penalty and finite differences. Fixed fields, directions and legal discrete levels. No causal repair.",
+  "selection": "Least MAD favorable paid point. First encounter breaks ties. Penalty, convergence, step and restart limits or ledger refusal.",
+  "metering": "One fresh ledger per attempt. All model-dependent preparation, selection and generation charged.",
+  "training_reference": "Training MAD scales with range and unit fallbacks",
+  "configuration_id": "cb41d3c3b32528ee4e0b6cb9e6ea85fb3035e67010f340410b29b351d63a96c9"
+}

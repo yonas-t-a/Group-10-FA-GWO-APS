@@ -1,4 +1,4 @@
-"""Refit the six selected classifiers using the archived split and model settings."""
+"""Refit the selected legacy classifiers using the archived split and model settings."""
 
 import argparse
 import json
@@ -228,12 +228,12 @@ def train_models(output, *, datasets, classifiers, resume=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset", choices=CONFIG["datasets"])
+    parser.add_argument("--dataset", choices=["adult", "german_credit"])
     parser.add_argument("--classifier", choices=CONFIG["classifiers"])
     args = parser.parse_args()
     train_models(
         REFITS,
-        datasets=[args.dataset] if args.dataset else CONFIG["datasets"],
+        datasets=[args.dataset] if args.dataset else ["adult", "german_credit"],
         classifiers=[args.classifier] if args.classifier else CONFIG["classifiers"],
     )
 

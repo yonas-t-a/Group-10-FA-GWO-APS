@@ -1,0 +1,128 @@
+{
+  "datasets": [
+    "adult",
+    "german_credit",
+    "loan_scm"
+  ],
+  "classifiers": [
+    "lr",
+    "mlp"
+  ],
+  "methods": [
+    "FA-GWO-APS",
+    "DiCE-Genetic",
+    "MCCE",
+    "NICE"
+  ],
+  "planned_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "report_seed_cap": 30,
+  "nice_seeds": [
+    1
+  ],
+  "threshold": 0.5,
+  "desired_class": 1,
+  "generation_budget": {
+    "adult": 10000,
+    "german_credit": 10000,
+    "loan_scm": 7500
+  },
+  "audit_reserve": 2500,
+  "fairness_attribute": {
+    "adult": "sex",
+    "german_credit": null,
+    "loan_scm": "gender"
+  },
+  "fa_gwo_aps": {
+    "population": 30,
+    "reference_initialization_attempts": 15,
+    "max_initialization_attempts": 300,
+    "initial_credit": 0.5,
+    "restart_probability": 0.05,
+    "credit_decay": 0.9,
+    "initial_mesh": 0.1,
+    "min_mesh": 0.00625,
+    "search_fraction": 0.8,
+    "refine_fraction": 0.2,
+    "favorable_neighbor_weight": 0.25,
+    "neighbors": 5,
+    "proposal_multiplier": 100,
+    "wall_time_limit": null,
+    "gwo_amplitude": 2,
+    "amplitude_clock": "uncached search rows / search allocation",
+    "local_probability_floor": 0.2,
+    "local_probability_span": 0.6,
+    "credit_epsilon": 1e-12,
+    "mesh_contraction": 0.5,
+    "mesh_expansion": 2,
+    "continuous_poll_forcing": 0.0001,
+    "discrete_quality_tolerance": 1e-12,
+    "coordinate_bounds": [
+      0,
+      1
+    ],
+    "activation_threshold": 0.5
+  },
+  "nice": {
+    "optimization": "sparsity",
+    "justified_cf": true,
+    "distance_metric": "HEOM",
+    "num_normalization": "minmax",
+    "revision": "0122ec374f388bce2f3556e0afa185ba603722e3"
+  },
+  "mcce": {
+    "K": 1000,
+    "fit_seed": "trial seed",
+    "revision": "63e4fa38b3fe2506710104b96d2a2f34c665e70e",
+    "min_samples_leaf": 5,
+    "max_depth": null,
+    "decision_condition": 1
+  },
+  "dice_genetic": {
+    "method": "genetic",
+    "initialization": "kdtree",
+    "maxiterations": 500,
+    "proximity_weight": 0.2,
+    "sparsity_weight": 0.2,
+    "revision": "8a3aea404f857fa599bfa7da663d94823b674688",
+    "diversity_weight": 5.0,
+    "categorical_penalty": 0.1,
+    "algorithm": "DiverseCF",
+    "yloss_type": "hinge_loss",
+    "diversity_loss_type": "dpp_style:inverse_dist",
+    "feature_weights": "inverse_mad",
+    "posthoc_sparsity_param": 0.1,
+    "posthoc_sparsity_algorithm": "binary",
+    "thresh": 0.01
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "Wachter": {
+    "penalty": 1.0, "factor": 10.0, "target": 1.0,
+    "learning_rate": 0.1, "step": 0.01, "iterations": 40,
+    "penalty_steps": 8, "restarts": 1, "tolerance": 1e-8
+  },
+  "DiCE-G": {"initialization": "kdtree", "maxiterations": 500, "posthoc_sparsity_param": 0.1},
+  "NICE": {"optimization": "sparsity", "justified_cf": true, "distance_metric": "HEOM", "num_normalization": "minmax"},
+  "MOC": {
+    "mu": 20, "n_generations": 175, "termination_crit": "gens", "init_strategy": "random",
+    "k": 1, "distance_function": "gower", "use_conditional_mutator": false,
+    "p_rec": 0.71, "p_rec_gen": 0.62, "p_mut": 0.73, "p_mut_gen": 0.5, "p_mut_use_orig": 0.4
+  },
+  "MCCE": {"k": 1000}
+}

@@ -1,0 +1,18 @@
+{
+  "version": "weighted-task2-v1",
+  "budget": 7500,
+  "smoke_budget": 250,
+  "smoke_seed": 1,
+  "repetitions": 30,
+  "reference_seed": 42,
+  "reference_cap": 1024,
+  "threshold": 0.5,
+  "desired": 1,
+  "knn": 5,
+  "lof": 20,
+  "classifiers": ["lr", "mlp"],
+  "primary": ["adult", "german_credit", "compas", "give_me_some_credit"],
+  "supplementary": ["loan_scm"],
+  "comparators": ["Wachter", "DiCE-G", "NICE", "MOC"],
+  "optional": ["MCCE"]
+}

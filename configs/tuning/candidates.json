@@ -1,0 +1,23 @@
+{
+  "objective": {
+    "manifold":{"lambda_man":0.5}, "sparse":{"lambda_spar":0.5}, "local3":{"knn_k":3}, "broad10":{"knn_k":10}
+  },
+  "gwo": {
+    "pack20":{"population_size":20,"reference_initialization_count":10},
+    "pack40":{"population_size":40,"reference_initialization_count":20},
+    "amplitude15":{"initial_a":1.5}
+  },
+  "aps": {
+    "mesh05":{"initial_mesh":0.05}, "mesh025":{"initial_mesh":0.025}, "finer":{"minimum_mesh":0.000625}
+  },
+  "adaptive": {
+    "slow_credit":{"credit_learning_rate":0.05}, "floor10":{"minimum_operator_probability":0.1}, "restart10":{"restart_probability":0.1}
+  },
+  "baselines": {
+    "Wachter":{"stronger":{"penalty":10.0,"factor":5.0,"learning_rate":0.05,"step":0.02}},
+    "DiCE-G":{"distance":{"proximity_weight":0.4,"sparsity_weight":0.3}},
+    "NICE":{},
+    "MOC":{"small_pop":{"mu":10,"p_mut":0.6}},
+    "MCCE":{"small_sample":{"k":64}}
+  }
+}

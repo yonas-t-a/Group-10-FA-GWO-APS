@@ -1,0 +1,30 @@
+{
+  "version": "weighted-development-v1",
+  "method": "NICE",
+  "source": "NICEx-0122ec374f38",
+  "provenance": [
+    {
+      "method": "NICE",
+      "source": "https://github.com/ADMAntwerp/NICE",
+      "revision": "0122ec374f388bce2f3556e0afa185ba603722e3",
+      "version": "NICEx 0.2.3",
+      "license": "Apache-2.0",
+      "dependencies": "numpy pandas scipy",
+      "integration": "Source import, sparsity justified HEOM minmax, metered donors, class ordering at ties."
+    }
+  ],
+  "configuration": "NICE",
+  "budget": 7500,
+  "parameters": {
+    "optimization": "sparsity",
+    "justified_cf": true,
+    "distance_metric": "HEOM",
+    "num_normalization": "minmax"
+  },
+  "stochastic": false,
+  "integration": "Justified nearest unlike donor, HEOM minmax. No native immutable or direction mask, no repair.",
+  "selection": "Native greedy sparsity reward until favorable, missing donor or budget stop. One deterministic solution.",
+  "metering": "One fresh ledger per attempt. All model-dependent preparation, selection and generation charged.",
+  "training_reference": "sample min(complete training rows,1024), random_state=42",
+  "configuration_id": "a2751691f309a9ff3f9ac633248e8daded0537eb0cc07b00227b46132f9f7e0e"
+}

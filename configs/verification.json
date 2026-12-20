@@ -1,0 +1,13 @@
+{
+  "version":"p4-verification-v1",
+  "pilot":{"positions":[0,1],"seeds":[1],"budgets":[250,1000,2500,7500],"searchable_conditions":8,"configurations":8,"per_budget":128,"new":384,"maximum_new_queries":1408000},
+  "rule":[
+    "Run complete independent comparisons at each cap. Exclude COMPAS from rankings. Keep 7500 as the default.",
+    "Consider reducing only when the smaller budget supports native initialization and search for all required methods. Check population and gradient batches, terminations, first hits, reference sizes and actual timing.",
+    "Retain the larger cap if it gains at least one of 16 actionable successes in a method or materially improves quality on common successes (at least 10% less Gower or changed features). Review nonmonotonic evidence and native stopping before choosing.",
+    "Where gains are absent prefer the smallest defensible cap with at least 25% observed time saving. A reduction for feasibility must document actual hardware, measured cost and a constraint. Do not optimize the budget for FA-GWO-APS.",
+    "Select the two FA settings and the two Wachter settings separately by the Task 2 ordering on 10 validation factuals per searchable dataset, LR and MLP and seeds 1 to 5. One NICE per condition. Use a shared fixed-domain check once per COMPAS factual and classifier.",
+    "Diagnose individual component contrasts separately on the first two validation cases and seed 1 at the selected budget. These contrasts cannot replace either finalist."
+  ],
+  "chunk_seconds":1200,"chunk_trials":200,"workers":4,"maximum_attempts":2
+}

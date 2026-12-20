@@ -1,0 +1,7 @@
+method,source,revision,version,license,dependencies,integration
+FA-GWO-APS,src/algorithms/weighted,unchanged local sources,weighted-v1,project terms,requirements.txt,Direct generator and all four existing variants. Reconcile singleton cache with the common ledger.
+NICE,https://github.com/ADMAntwerp/NICE,0122ec374f388bce2f3556e0afa185ba603722e3,NICEx 0.2.3,Apache-2.0,numpy pandas scipy,"Source import, sparsity justified HEOM minmax, metered donors, class ordering at ties."
+DiCE-G,https://github.com/interpretml/DiCE,8a3aea404f857fa599bfa7da663d94823b674688,dice-ml 0.12,MIT,raiutils 0.4.2 and requirements.txt,"Semantic sklearn callback, native genetic with metered training donors, numeric precision and singleton termination."
+Wachter,https://arxiv.org/abs/1711.00399,paper equations 2–4,mixed-mad-v1,independent project code,numpy pandas,"Mixed-type finite differences, legal discrete alternatives and multiplicative penalty bracketing."
+MOC,https://github.com/dandls/counterfactuals,0748e95300edd30001ec3e173cd8a1b8511b5d99,counterfactuals 1.0.0,LGPL-3,R 4.5.2 and configs/moc-linux.sha256,Inspected author sources. MOCClassif.R and moc_algo.R identical to CRAN release files.
+MOC runtime,https://github.com/cran/counterfactuals,93832609fb8957c636ce4ed48edef940378f738c,1.0.0,LGPL-3,"iml 0.11.4, bbotk 1.13.1, miesmuschel 0.0.4-3, paradox 1.0.1, StatMatch 1.4.3, jsonlite 2.0.0","Posit binary. Row callback, native random initialization, fixed features and numeric bounds, completed-generation Pareto archive."

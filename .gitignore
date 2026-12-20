@@ -7,3 +7,15 @@ wandb/
 reproduced/
 .DS_Store
 models/refit/
+/inputs/
+/results/
+/data/raw/compas*
+/data/raw/GiveMeSomeCredit*
+/data/splits/compas.csv
+/data/splits/give_me_some_credit.csv
+/data/factual_instances/development/
+/data/factual_instances/experimental/
+/models/compas/*/*.joblib
+/models/give_me_some_credit/*/*.joblib
+*.bin
+*.zip

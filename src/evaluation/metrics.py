@@ -82,6 +82,7 @@ def run_attempt(
     condition="main",
     configuration="default",
     prepare=None,
+    single_row=False,
 ):
     """prepare(predict) -> state; generate(predict,state,x,requested,seed) -> iterable.
 
@@ -117,7 +118,8 @@ def run_attempt(
     try:
         state = prepare(prep.predict) if prepare else None
         online_start = perf_counter()
-        for item in generate(online.predict, state, x.copy(), requested, seed):
+        predict = online.predict_single if single_row else online.predict
+        for item in generate(predict, state, x.copy(), requested, seed):
             returned.append((online.rows, item))
     except BudgetExceeded as exc:
         reason, error = "budget_exhausted", str(exc)

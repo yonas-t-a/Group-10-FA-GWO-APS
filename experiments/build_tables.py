@@ -1,460 +1,278 @@
-"""Build the eleven paper tables from the frozen results snapshot."""
+"""Generate standalone LaTeX table fragments from the verified CSVs."""
 
-import json
 from pathlib import Path
-
-import numpy as np
+import json
 import pandas as pd
-from scipy.stats import rankdata, wilcoxon
 
-from experiments.report_data import (
-    CONFIG,
-    KEY,
-    METRICS,
-    ROOT,
-    final_rank,
-    grouped_gaps,
-    matched,
-    person_values,
-    read_trials,
-    reserved,
+root = Path(__file__).resolve().parents[1] / "results"
+dest = root / "tables"
+
+
+def read(name):
+    return pd.read_csv(
+        root / (name + ".csv"),
+        float_precision="round_trip",
+        keep_default_na=False,
+        na_values=[""],
+    )
+
+
+def insert(key, lines):
+    rows = "\n".join(
+        x if isinstance(x, str) else " & ".join(map(str, x)) + r" \\" for x in lines
+    )
+    (dest / f"{key}.tex").write_text(rows + "\n")
+
+
+datasets = {
+    "adult": "Adult Income",
+    "german_credit": "South German Credit",
+    "compas": "COMPAS",
+    "give_me_some_credit": "GiveMeSomeCredit",
+}
+methods = {
+    "FA-GWO-APS": "FA-GWO-APS",
+    "Wachter": "Wachter",
+    "DiCE-G": "DiCE-Genetic",
+    "NICE": "NICE-Native",
+    "MOC": "MOC",
+}
+ds = read("tables/Datasets")
+insert(
+    "data",
+    [
+        [
+            datasets[r.dataset],
+            r.samples,
+            r.train,
+            r.validation,
+            r.test,
+            f"{r.favourable_rate*100:.1f}",
+            f"{r.continuous}/{r.integer}/{r.ordinal}/{r.nominal}",
+            f"{int(r.D)}/{int(r.encoded)}",
+            r.mutable,
+            f"{r.experimental}/{r.experimental_pool}",
+        ]
+        for r in ds.itertuples()
+    ],
 )
-from src.ablation.variants import VARIANT_LABELS
-
-
-def uncertainty(part, dataset, metric):
-    """Resample people, preserving all their seeds; group gaps use within-group resampling."""
-    rng = np.random.default_rng(42)
-    draws = 2000
-    sd = np.nan
-    if metric in ("group_success_gap", "group_cost_gap"):
-        attr = CONFIG["fairness_attribute"][dataset]
-        outcome = "actionable" if metric == "group_success_gap" else "distance"
-        means = (
-            part.assign(group=part.factual.map(lambda x: json.loads(x)[attr]))
-            .groupby(["group", "instance_id"])[outcome]
-            .mean()
-        )
-        samples = []
-        for _, g in means.dropna().groupby(level="group"):
-            a = g.to_numpy()
-            samples.append(rng.choice(a, (draws, len(a))).mean(axis=1))
-        boot = np.ptp(samples, axis=0)
-    elif metric in ("violation_pct", "causal_rate"):
-        num, den = (
-            ("violating_outputs", "returned")
-            if metric == "violation_pct"
-            else ("causal_consistent", "causal_checked")
-        )
-        pairs = part.groupby("instance_id")[[num, den]].sum()
-        sd = (pairs[num] / pairs[den].replace(0, np.nan)).std()
-        if (pairs[den] > 0).sum() < 2:
-            return sd, np.nan, np.nan
-        totals = pairs.to_numpy()[
-            rng.integers(len(pairs), size=(draws, len(pairs)))
-        ].sum(axis=1)
-        boot = totals[totals[:, 1] > 0, 0] / totals[totals[:, 1] > 0, 1]
-    else:
-        values = person_values(part, metric).to_numpy()
-        if metric == "minimal_pct":
-            values = values / 100
-        if len(values) < 2:
-            return np.nan, np.nan, np.nan
-        sd = np.std(values, ddof=1)
-        boot = rng.choice(values, (draws, len(values))).mean(axis=1)
-    low, high = np.quantile(boot, [0.025, 0.975])
-    return sd, low, high
-
-
-def comparison(main, diversity, stability):
-    records, denominators = [], []
-    for key, group in main.groupby(KEY):
-        d, f, m = key
-        row = dict(zip(KEY, key))
-
-        def subset(frame):
-            return frame[
-                (frame.dataset == d) & (frame.classifier == f) & (frame.method == m)
+rows = []
+for m in read("tables/Predictive_models").query("split=='test'").itertuples():
+    s = json.loads(m.selected)
+    params = (
+        str(s["C"])
+        if m.model == "lr"
+        else (
+            ",".join(map(str, s["hidden_layer_sizes"]))
+            + f" / {s['alpha']:g} / {s['learning_rate_init']:g}"
+        ).replace("1e-05", r"$10^{-5}$")
+    )
+    label = (r"\multirow{2}{*}{" + datasets[m.dataset] + "}") if m.model == "lr" else ""
+    rows.append(
+        [label, m.model.upper(), params]
+        + [
+            f"{x*100:.2f}"
+            for x in [
+                m.accuracy,
+                m.precision,
+                m.recall,
+                m.f1,
+                m.roc_auc,
+                m.balanced_accuracy,
+                m.adverse_recall,
             ]
-
-        groups = {"diversity": subset(diversity), "sensitivity": subset(stability)}
-        gaps = dict(
-            zip(["group_success_gap", "group_cost_gap"], grouped_gaps(group, d))
-        )
-        for metric, name in METRICS.items():
-            part = groups.get(metric, group)
-            status, unit = "available", "people with a measurement"
-            n = 0
-            val = np.nan
-            if metric in gaps:
-                val = gaps[metric]
-                if CONFIG["fairness_attribute"][d]:
-                    n = group.loc[
-                        (
-                            group.distance.notna()
-                            if metric == "group_cost_gap"
-                            else group.actionable.notna()
-                        ),
-                        "instance_id",
-                    ].nunique()
-                unit = "people contributing to protected-group means"
-            elif metric in ("violation_pct", "causal_rate"):
-                num, den = (
-                    ("violating_outputs", "returned")
-                    if metric == "violation_pct"
-                    else ("causal_consistent", "causal_checked")
-                )
-                n = int(group[den].sum())
-                if n:
-                    val = group[num].sum() / n
-                unit = den
-            elif metric in part and len(part):
-                values = person_values(part, metric)
-                n = len(values)
-                val = values.mean()
-                if metric == "minimal_pct":
-                    val /= 100
-            if pd.isna(val):
-                status = "NR" if part.empty else "NA"
-                if m == "NICE" and metric == "diversity":
-                    status = "NA"
-            row[name] = val if status == "available" else status
-            sd, low, high = (
-                uncertainty(part, d, metric) if status == "available" else (np.nan,) * 3
-            )
-            denominators.append(
-                dict(zip(KEY, key))
-                | dict(
-                    metric=name,
-                    status=status,
-                    estimate=val,
-                    person_sd=sd,
-                    ci_low=low,
-                    ci_high=high,
-                    eligible_n=n,
-                    denominator_unit=unit,
-                    included_trials=len(part),
-                    included_people=part.instance_id.nunique(),
-                    seeds=" ".join(map(str, sorted(part.seed.unique()))),
-                )
-            )
-        records.append(row)
-    return pd.DataFrame(records), pd.DataFrame(denominators)
-
-
-def descriptive_tables(root):
-    sizes, models, parameters = [], [], []
-    nested = pd.read_csv(root / "evidence/nested-predictive-metrics.csv")
-    loan = json.loads((root / "evidence/loan-predictive-results.json").read_text())
-    for d in CONFIG["datasets"]:
-        meta = json.loads((ROOT / f"data/metadata/{d}/preprocessing.json").read_text())
-        counts = meta["split_target_counts"]
-        sizes.append(
-            dict(
-                dataset=d,
-                rows=sum(sum(y.values()) for y in counts.values()),
-                inputs=len(meta["model_input_columns"]),
-                **{name: len(fields) for name, fields in meta["feature_types"].items()},
-                **{split: sum(values.values()) for split, values in counts.items()},
-                unfavorable=sum(x["0"] for x in counts.values()),
-                favorable=sum(x["1"] for x in counts.values()),
-                reserved_held_out=len(reserved(d)),
-                split_classes_json=json.dumps(counts),
-            )
-        )
-        for f in CONFIG["classifiers"]:
-            cfg = json.loads((ROOT / f"models/{d}/{f}/configuration.json").read_text())
-            scores = (
-                loan[f]["test"]
-                if d == "loan_scm"
-                else nested[(nested.dataset == d) & (nested.model == f)].iloc[0]
-            )
-            models.append(
-                dict(
-                    dataset=d,
-                    classifier=f,
-                    evaluation=(
-                        "held-out test"
-                        if d == "loan_scm"
-                        else "pooled nested outer-fold predictions"
-                    ),
-                    threshold=cfg["threshold"],
-                    **{
-                        k: scores[k]
-                        for k in (
-                            "accuracy",
-                            "precision",
-                            "recall",
-                            "f1",
-                            "roc_auc",
-                            "balanced_accuracy",
-                            "tn",
-                            "fp",
-                            "fn",
-                            "tp",
-                        )
-                    },
-                )
-            )
-            for k, v in cfg.get("classifier_parameters", cfg.get("params")).items():
-                parameters.append(
-                    dict(dataset=d, component=f, parameter=k, value=json.dumps(v))
-                )
-        for k in ("desired_class", "threshold", "audit_reserve", "generation_budget"):
-            v = CONFIG[k][d] if k == "generation_budget" else CONFIG[k]
-            parameters.append(
-                dict(dataset=d, component="protocol", parameter=k, value=json.dumps(v))
-            )
-    for key in ("fa_gwo_aps", "dice_genetic", "mcce", "nice"):
-        for k, v in CONFIG[key].items():
-            parameters.append(
-                dict(dataset="all", component=key, parameter=k, value=json.dumps(v))
-            )
-    return {
-        "dataset-summary": pd.DataFrame(sizes),
-        "predictive-model-performance": pd.DataFrame(models),
-        "hyperparameter-configuration": pd.DataFrame(parameters),
-    }
-
-
-def paired_stats(a, b):
-    v = (a - b).dropna().to_numpy()
-    if len(v) < 2:
-        return dict(
-            n=len(v),
-            mean_difference=np.nan,
-            ci_low=np.nan,
-            ci_high=np.nan,
-            p_raw=np.nan,
-            rank_biserial=np.nan,
-        )
-    nonzero = v[v != 0]
-    ranks = rankdata(abs(nonzero))
-    effect = np.dot(np.sign(nonzero), ranks) / ranks.sum() if len(nonzero) else 0.0
-    lo, hi = np.quantile(
-        np.random.default_rng(42).choice(v, (2000, len(v))).mean(axis=1), [0.025, 0.975]
+        ]
     )
-    return dict(
-        n=len(v),
-        mean_difference=v.mean(),
-        ci_low=lo,
-        ci_high=hi,
-        p_raw=wilcoxon(v).pvalue if len(nonzero) else 1.0,
-        rank_biserial=effect,
+insert("models", rows)
+
+desc = read("statistics/Phase5_Descriptive_Statistics")
+
+
+def fmt(x, precision=2):
+    if abs(x) < 1e-9:
+        return "0"
+    if abs(x) >= 1000:
+        return f"{x:.0f}"
+    if abs(x) >= 100:
+        return f"{x:.1f}".removesuffix(".0")
+    if abs(x) < 0.005:
+        return f"{x:.1g}".replace("e-0", "e-")
+    return f"{x:.{precision}f}"
+
+
+def cell(block, metric, method):
+    b = block.loc[metric]
+    r = b.loc[method]
+    up = metric.endswith("_pct")
+    best = b["mean"].max() if up else b["mean"].min()
+    scale = 1000 if metric in ("gower", "knn") else 1
+    if pd.isna(r["mean"]):
+        return "NA"
+    value = fmt(r["mean"] * scale)
+    if method == "FA-GWO-APS" and abs(best - r["mean"]) <= 1e-12:
+        value = r"\textbf{" + value + "}"
+    sd = "--" if pd.isna(r.seed_sd) else fmt(r.seed_sd * scale)
+    return value + r"\,(" + sd + ")"
+
+
+fields = (
+    "validity_pct satisfaction_pct success_pct changed minimal_pct "
+    "gower mad knn lof queries generation_s"
+).split()
+for model in ("lr", "mlp"):
+    rows = []
+    for dataset in ("adult", "german_credit", "give_me_some_credit"):
+        block = desc[(desc.dataset == dataset) & (desc.classifier == model)]
+        block = block.set_index(["metric", "method"]).sort_index()
+        if rows:
+            rows.append(r"\midrule")
+        group = r"\multirow{5}{*}{" + datasets[dataset] + "}"
+        for method, label in methods.items():
+            rows.append(
+                [group, label] + [cell(block, field, method) for field in fields]
+            )
+            group = ""
+    insert(model, rows)
+
+tests = read("statistics/Phase5_Paired_Wilcoxon_Results")
+metrics = dict(
+    zip(
+        "success_pct validity_pct satisfaction_pct changed minimal_pct gower mad knn lof queries generation_s".split(),
+        ["AS", "PV", "ACS", "$S$", "Min", "$G$", "$L$", "$K$", "LOF", "$Q$", "$T$"],
     )
+)
+tally = read("tables/WTL_other_metric").set_index(["other", "metric"])
 
 
-ENDPOINTS = ("actionable", "changed", "distance", "runtime", "queries")
+def count(row):
+    return "/".join(str(int(row[k])) for k in ["+", "=", "−", "NA"])
 
 
-def add_statistics(stats, d, f, other, control, treatment, kind):
-    for metric in ENDPOINTS:
-        if other == "NICE":
-            a, b = person_values(control, metric), person_values(treatment, metric)
-        else:
-            pair = control.merge(
-                treatment, on=["instance_id", "seed"], suffixes=("_full", "_other")
-            )
-            columns = [metric + "_full", metric + "_other"]
-            pair = pair.dropna(subset=columns).groupby("instance_id")[columns].mean()
-            a, b = pair[columns[0]], pair[columns[1]]
-        stats.append(
-            dict(
-                dataset=d,
-                classifier=f,
-                comparison=f"FA-GWO-APS minus {other}",
-                experiment=kind,
-                metric=metric,
-                **paired_stats(a, b),
-            )
-        )
+rows = [
+    [symbol] + [count(tally.loc[(name, key)]) for name in list(methods)[1:]]
+    for key, symbol in metrics.items()
+]
+rows.extend(
+    [
+        r"\midrule",
+        ["Total"] + [count(tally.loc[name].sum()) for name in list(methods)[1:]],
+    ]
+)
+insert("tally", rows)
 
 
-def trials_by_variant(main, ablation, stats):
-    comparison_seeds = set(json.loads((ROOT / "configs/ablation.json").read_text())["comparison_seeds"])
-    rows, gaps = [], []
-    for d in CONFIG["datasets"]:
-        ids = set(reserved(d)[:3])
-        for f in CONFIG["classifiers"]:
-            full = main[
-                (main.dataset == d)
-                & (main.classifier == f)
-                & (main.method == "FA-GWO-APS")
-                & main.instance_id.isin(ids)
-            ]
-            for variant in VARIANT_LABELS:
-                part = ablation[
-                    (ablation.dataset == d)
-                    & (ablation.classifier == f)
-                    & (ablation.method == variant)
-                ]
-
-                def complete(frame):
-                    return {
-                        s
-                        for s, g in frame.groupby("seed")
-                        if set(g.instance_id) == ids and len(g) == len(ids)
-                    }
-
-                seeds = complete(part) & complete(full) & comparison_seeds
-                groups = [full[full.seed.isin(seeds)], part[part.seed.isin(seeds)]]
-                if seeds:
-                    add_statistics(stats, d, f, variant, *groups, "ablation")
-                for name, g in zip(["FA-GWO-APS", variant], groups):
-                    row = dict(
-                        dataset=d,
-                        classifier=f,
-                        matched_variant=variant,
-                        method=name,
-                        people=g.instance_id.nunique(),
-                        repetitions=len(seeds),
-                        seeds=" ".join(map(str, sorted(seeds))),
-                        attempts=len(g),
-                        status="available" if seeds else "NR",
-                    )
-                    for metric in ENDPOINTS:
-                        vals = (
-                            person_values(g, metric)
-                            if len(g)
-                            else pd.Series(dtype=float)
-                        )
-                        row[metric] = vals.mean()
-                        row[metric + "_sd"] = vals.std()
-                    rows.append(row)
-                if seeds:
-                    keyed = [
-                        g.set_index(["instance_id", "seed"]).optimizer.map(final_rank)
-                        for g in groups
-                    ]
-                    for index, left in keyed[0].items():
-                        right = keyed[1].at[index]
-                        if not left or not right:
-                            continue
-                        best = min(left, right)
-                        for name, rank in zip(["FA-GWO-APS", variant], [left, right]):
-                            first = next(
-                                (j for j in range(4) if rank[j] != best[j]), None
-                            )
-                            gaps.append(
-                                dict(
-                                    dataset=d,
-                                    classifier=f,
-                                    instance_id=index[0],
-                                    seed=index[1],
-                                    paired_variant=variant,
-                                    method=name,
-                                    reference="better observed lexicographic incumbent in matched pair",
-                                    certified_optimum="NA",
-                                    first_differing_component=(
-                                        (
-                                            "unequal_class",
-                                            "shortfall",
-                                            "changed",
-                                            "quality",
-                                        )[first]
-                                        if first is not None
-                                        else "tie"
-                                    ),
-                                    reference_gap=(
-                                        rank[first] - best[first]
-                                        if first is not None
-                                        else 0
-                                    ),
-                                )
-                            )
-    return pd.DataFrame(rows), pd.DataFrame(gaps)
+def prob(x):
+    if x >= 0.001:
+        return f"{x:.3f}"
+    a, b = f"{x:.1e}".split("e")
+    return "$" + a + r"\cdot10^{" + str(int(b)) + "}$"
 
 
-def build_tables(snapshot_dir, output_dir):
-    root, out = Path(snapshot_dir), Path(output_dir)
-    out.mkdir(parents=True, exist_ok=True)
-    all_main = read_trials(root, "main")
-    main = matched(all_main, "main")
-    diversity = matched(read_trials(root, "supplementary/diversity"), "diversity")
-    stability = matched(read_trials(root, "supplementary/stability"), "stability")
-    comp, denominators = comparison(main, diversity, stability)
-    tables = descriptive_tables(root)
-    for f, filename in (
-        ("lr", "logistic-regression"),
-        ("mlp", "multilayer-perceptron"),
-    ):
-        tables[filename] = comp[comp.classifier == f].drop(columns="classifier")
-    stat, fitness, compute = [], [], []
-    for (d, f, m), g in main.groupby(KEY):
-        if m != "FA-GWO-APS":
-            full = main[
-                (main.dataset == d)
-                & (main.classifier == f)
-                & (main.method == "FA-GWO-APS")
-            ]
-            add_statistics(stat, d, f, m, full, g, "main")
-        scored = [r for r in g.optimizer.map(final_rank) if r]
-        for j, metric in enumerate(
-            (
-                "unfavorable_indicator",
-                "probability_shortfall",
-                "changed_features",
-                "quality",
-            )
-        ):
-            vals = pd.Series([r[j] for r in scored], dtype=float)
-            fitness.append(
-                dict(
-                    dataset=d,
-                    classifier=f,
-                    method=m,
-                    component=metric,
-                    eligible_runs=len(vals),
-                    best_lexicographic=min(scored)[j] if scored else np.nan,
-                    mean=vals.mean(),
-                    median=vals.median(),
-                    sd=vals.std(),
-                    status=(
-                        "available" if scored else "NA" if m != "FA-GWO-APS" else "NR"
-                    ),
-                )
-            )
-        compute.append(
-            dict(
-                dataset=d,
-                classifier=f,
-                method=m,
-                people=g.instance_id.nunique(),
-                repetitions=g.seed.nunique(),
-                attempts=len(g),
-                online_seconds=g.runtime.mean(),
-                preparation_seconds=g.preparation_seconds.mean(),
-                evaluation_seconds=g.evaluation_seconds.mean(),
-                online_queries=g.queries.mean(),
-                budget=CONFIG["generation_budget"][d],
-                success_within_budget=g.within_budget.mean(),
-            )
-        )
-    tables["fitness-statistics"] = pd.DataFrame(fitness)
-    tables["computational-performance"] = pd.DataFrame(compute)
-    tables["ablation"], tables["optimality-gap"] = trials_by_variant(
-        all_main, read_trials(root, "ablation"), stat
+def signed(x):
+    return "$" + f"{x:.2f}" + "$"
+
+
+rows = []
+contrasts = [
+    "adult lr NICE success_pct",
+    "adult mlp NICE success_pct",
+    "adult lr DiCE-G knn",
+    "german_credit lr DiCE-G changed",
+    "german_credit lr Wachter mad",
+    "german_credit mlp Wachter mad",
+    "german_credit mlp NICE knn",
+    "german_credit lr MOC generation_s",
+    "give_me_some_credit mlp NICE success_pct",
+    "give_me_some_credit lr NICE validity_pct",
+    "give_me_some_credit mlp MOC success_pct",
+    "give_me_some_credit lr MOC generation_s",
+]
+previous = None
+for spec in contrasts:
+    ds, model, method, key = spec.split()
+    if previous != ds:
+        if previous:
+            rows.append(r"\addlinespace[3pt]")
+        rows.append(r"\multicolumn{9}{@{}l}{\textit{" + datasets[ds] + r"}}\\")
+        previous = ds
+    b = tests[
+        (tests.dataset == ds)
+        & (tests.classifier == model)
+        & (tests.other == method)
+        & (tests.metric == key)
+    ]
+    r = b.iloc[0]
+    scale = 1000 if key == "knn" else 1
+    rows.append(
+        [
+            model.upper(),
+            methods[method],
+            metrics[key],
+            f"{r.n}/{r.n_nonzero}",
+            signed(r.mean_difference * scale),
+            f"$[{r.ci_low*scale:.2f},{r.ci_high*scale:.2f}]$",
+            signed(r.rank_biserial),
+            prob(r.p_raw),
+            prob(r.p_holm),
+        ]
     )
-    stats = pd.DataFrame(stat)
-    for _, frame in stats.dropna(subset=["p_raw"]).groupby(
-        ["experiment", "dataset", "classifier", "metric"]
-    ):
-        raw = frame.p_raw.sort_values()
-        stats.loc[raw.index, "p_holm"] = np.minimum(
-            1, np.maximum.accumulate(raw.to_numpy() * np.arange(len(raw), 0, -1))
-        )
-    tables["statistical-analysis"] = stats
-    sensitivity = pd.read_csv(root / "evidence/development-sensitivity.csv").rename(
-        columns={"value": "restart_probability", "amplitude": "initial_gwo_amplitude"}
-    )
-    tables["sensitivity-analysis"] = sensitivity.assign(
-        cohort="development", generation_allowance=1360, seeds="101 202 303"
-    )
-    for name, table in tables.items():
-        table.to_csv(out / f"{name}.csv", index=False, na_rep="NA")
-    denominators.to_csv(out.parent / "metric-denominators.csv", index=False)
-    return tables
+insert("tests", rows)
+macro = (
+    read("statistics/Phase6_Ablation_Summary")
+    .query("dataset=='macro_searchable'")
+    .set_index(["method", "metric"])
+)
+variants = ["Penalty-GWO", "FA-GWO", "FA-GWO-APS-NoPrune", "FA-GWO-APS"]
 
 
-if __name__ == "__main__":
-    build_tables(ROOT / "results", ROOT / "results/tables")
+def display(method, metric):
+    r = macro.loc[method, metric]
+    factor = 1000 if metric in ("gower", "knn") else 1
+    digits = {"changed": 3, "queries": 0, "generation_s": 1}.get(metric, 2)
+    return f'{r["mean"]*factor:.{digits}f}\\,({r.seed_sd*factor:.{digits}f})'
+
+
+insert(
+    "ablation",
+    [
+        [("Full " + m if m == variants[-1] else m)]
+        + [
+            display(m, k)
+            for k in ("changed", "gower", "knn", "queries", "generation_s")
+        ]
+        for m in variants
+    ],
+)
+audit = read("statistics/Phase6_Ablation_Paired_Tests")
+rows = []
+for code, label in zip(
+    "ABCDE",
+    [
+        "FA-GWO vs. Penalty",
+        "NoPrune vs. FA-GWO",
+        "Full vs. NoPrune",
+        "Full vs. Penalty",
+        "Full vs. FA-GWO",
+    ],
+):
+    block = audit[audit.contrast == code]
+    test = block[
+        (block.dataset == "give_me_some_credit")
+        & (block.classifier == "mlp")
+        & (block.metric == "queries")
+    ].iloc[0]
+    counts = "/".join(
+        str(int(block.decision.eq(k).sum())) for k in ["+", "=", "−", "NT"]
+    )
+    rows.append(
+        [
+            label,
+            counts,
+            f'{test["n"]}/{test.nonzero}',
+            f"${test.mean_difference:.0f}$",
+            signed(test.rank_biserial),
+            prob(test.p_raw),
+            prob(test.p_holm),
+        ]
+    )
+insert("component", rows)

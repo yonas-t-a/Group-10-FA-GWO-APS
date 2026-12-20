@@ -14,6 +14,7 @@ from sklearn.neighbors import LocalOutlierFactor
 
 from src.preprocessing.prepare_data import ROOT, active_dataset_inputs
 from src.evaluation import loan_constraints as loan_interface
+from src.evaluation.actionability import violations as declared_violations
 
 
 @dataclass(frozen=True)
@@ -126,6 +127,9 @@ class Reference:
 
 
 class Dataset:
+    declared_rules = False
+    coupled_checks = ()
+
     def __init__(self, name, raw, meta, cfg, *, check_reserved=True):
         self.name, self.cfg = name, cfg
         split = (
@@ -139,6 +143,14 @@ class Dataset:
         self.train = train[names]
         self.train_labels = train.target
         self.protected = meta["protected"]
+        if "specs" in meta:
+            if list(meta["specs"]) != names:
+                raise ValueError("Semantic and classifier feature orders differ")
+            self.g = Geometry(meta["specs"], self.train)
+            self.config = None
+            self.ref = Reference(self.g, self.train, self.train_labels, cfg)
+            self.declared_rules = True
+            return
         if check_reserved:
             factfile = {
                 "german_credit": "german_credit",
@@ -192,11 +204,47 @@ class Dataset:
             else:
                 spec["bounds"] = (train[n].min(), train[n].max())
             spec["protected"] = n in meta["protected"]
+            if n in meta.get("directions", {}):
+                spec["direction"] = meta["directions"][n]
+            if n in meta.get("transitions", {}):
+                spec["transitions"] = meta["transitions"][n]
             specs[n] = spec
         self.g = Geometry(specs, self.train)
         self.ref = Reference(self.g, self.train, train.target, cfg)
 
+    def enable_declared_rules(self):
+        """Fail closed if the search geometry drifts from the packaged data."""
+        path = ROOT / "data/metadata" / self.name / "preprocessing.json"
+        metadata = json.loads(path.read_text())
+        specs = self.g.specs
+        fixed = {n for n, s in specs.items() if s["immutable"]}
+        if fixed != set(metadata["immutable_fields"]):
+            raise ValueError(f"Immutable fields disagree for {self.name}")
+        kinds = metadata["feature_types"]
+        for name, spec in specs.items():
+            kind = "numerical"
+            if spec.get("levels"):
+                kind = "ordinal" if spec["ordinal"] else "categorical"
+                if not self.train[name].dropna().isin(spec["levels"]).all():
+                    raise ValueError(f"Unknown training level for {name}")
+            if name not in kinds[kind]:
+                raise ValueError(f"Feature type mismatch for {name}")
+        if self.name == "loan_scm":
+            flags = ("immutable", "directly_actionable", "indirectly_changeable")
+            for node in self.config["nodes"]:
+                if any(node[k] != specs[node["name"]][k] for k in flags):
+                    raise ValueError(f"Loan actionability mismatch for {node['name']}")
+        self.declared_rules = True
+
     def constraints(self, x, z):
+        if self.declared_rules:
+            issues = declared_violations(self.g, x, z)
+            if self.name == "loan_scm" and not issues:
+                issues.extend(loan_interface.constraints(x, z))
+            if not any(i["category"] in ("domain", "schema") for i in issues):
+                for check in self.coupled_checks:
+                    issues.extend(check(x, z))
+            return issues
         if self.name == "loan_scm":
             return loan_interface.constraints(x, z)
         violations = []
@@ -270,6 +318,25 @@ class Predictor:
                 or not np.isfinite(frame[n]).all()
             ):
                 raise ValueError(f"Expected finite numeric {n}")
+        return self._predict_frame(frame)
+
+    def predict_single(self, records):
+        """Validate a single semantic row without constructing a Gower embedding."""
+        if not isinstance(records, list) or len(records) != 1:
+            return self.predict(records)
+        record = records[0]
+        if record.keys() != self.g.specs.keys():
+            raise ValueError("Expected all semantic feature names exactly once")
+        for name, spec in self.g.specs.items():
+            value = record[name]
+            if spec.get("levels"):
+                if value not in spec["levels"]:
+                    raise ValueError(f"Unknown category for {name}")
+            elif not isinstance(value, Real) or not np.isfinite(value):
+                raise ValueError(f"Expected finite numeric {name}")
+        return self._predict_frame(pd.DataFrame(records, columns=self.g.names))
+
+    def _predict_frame(self, frame):
         if self.budget is not None and self.rows + len(frame) > self.budget:
             raise BudgetExceeded("Batch exceeds remaining row budget")
         (col,) = np.flatnonzero(self._model.classes_ == self.cfg.desired)

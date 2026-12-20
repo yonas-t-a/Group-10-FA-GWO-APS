@@ -1,0 +1,59 @@
+{
+  "version": "weighted-development-v1",
+  "budget": 7500,
+  "variants": {
+    "Penalty-GWO": {
+      "full_config": "370ec9b7ab217c6fc84e8db7df2e505ddfdd86f93322cbb4ac93565516a6ad03",
+      "components": {
+        "penalty": true,
+        "aps": false,
+        "restoration": false
+      },
+      "allocation": {
+        "search": 7500,
+        "refine": 0
+      },
+      "configuration_id": "5295c9bd82a51ad14c0e27eb42185b86be63f941ae71ecd6bc0135e97ea11273"
+    },
+    "FA-GWO": {
+      "full_config": "370ec9b7ab217c6fc84e8db7df2e505ddfdd86f93322cbb4ac93565516a6ad03",
+      "components": {
+        "penalty": false,
+        "aps": false,
+        "restoration": false
+      },
+      "allocation": {
+        "search": 7500,
+        "refine": 0
+      },
+      "configuration_id": "0cc9d9300b161aa8ac697e24a0241f9895b7414175a10a188de2e7bc18fa17f7"
+    },
+    "FA-GWO-APS-NoPrune": {
+      "full_config": "370ec9b7ab217c6fc84e8db7df2e505ddfdd86f93322cbb4ac93565516a6ad03",
+      "components": {
+        "penalty": false,
+        "aps": true,
+        "restoration": false
+      },
+      "allocation": {
+        "search": 7500,
+        "refine": 0
+      },
+      "configuration_id": "9bff7c8330b07cd060151990ff0517bc22ee46143b98670f05ea24f142a956f8"
+    },
+    "FA-GWO-APS": {
+      "full_config": "370ec9b7ab217c6fc84e8db7df2e505ddfdd86f93322cbb4ac93565516a6ad03",
+      "components": {
+        "penalty": false,
+        "aps": true,
+        "restoration": true
+      },
+      "allocation": {
+        "search": 6000,
+        "refine": 1500
+      },
+      "configuration_id": "370ec9b7ab217c6fc84e8db7df2e505ddfdd86f93322cbb4ac93565516a6ad03"
+    }
+  },
+  "policy": "Shared immutable structural domain. Penalty applies to remaining violations and validity shortfall. No restoration variants spend the cap in search. Reuse exact full-method IDs only."
+}

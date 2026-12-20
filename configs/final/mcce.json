@@ -1,0 +1,29 @@
+{
+  "version": "weighted-development-v1",
+  "method": "MCCE",
+  "source": "mccepy-63e4fa38b3fe",
+  "provenance": [
+    {
+      "method": "MCCE",
+      "source": "https://github.com/NorskRegnesentral/mccepy",
+      "revision": "63e4fa38b3fe2506710104b96d2a2f34c665e70e",
+      "version": "0.1.0",
+      "license": "MIT classifier in setup.py, no standalone license in checkout",
+      "dependencies": "numpy pandas scikit-learn",
+      "integration": "Optional. pandas and NumPy aliases. Seed per tree and leaf reset, sampled predicted labels and capped K."
+    }
+  ],
+  "configuration": "MCCE",
+  "budget": 7500,
+  "parameters": {
+    "k": 1000
+  },
+  "stochastic": true,
+  "integration": "Train conditional trees with predicted decision on complete training donors. Fixed columns held. Original sampling and validity filter with no SCM repair.",
+  "selection": "One native sparsity then distance selection. Stop on candidate count or budget. K capped by budget minus donor count.",
+  "metering": "One fresh ledger per attempt. All model-dependent preparation, selection and generation charged.",
+  "training_reference": "sample min(complete training rows,1024), random_state=42",
+  "k_policy": "min(k, max(1, budget - actual reference size))",
+  "sampling": "Keep native per-leaf RNG reset with the declared trial seed in place of literal zero. Preserve immutable Loan values through inverse scaling.",
+  "configuration_id": "0e2f881a6e1e9f9a951e80aab9dd52b1f3db806c6a0ec4abef1ef96438b98cf6"
+}

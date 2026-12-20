@@ -1,0 +1,53 @@
+{
+  "adult": {
+    "url": "https://archive.ics.uci.edu/static/public/2/adult.zip",
+    "version": "UCI 2, 1996",
+    "verified": "2026-12-14",
+    "raw": {
+      "adult.data": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+      "adult.test": "a2a9044bc167a35b2361efbabec64e89d69ce82d9790d2980119aac5fd7e9c05"
+    },
+    "favourable": ">50K"
+  },
+  "german_credit": {
+    "url": "https://archive.ics.uci.edu/ml/machine-learning-databases/00573/SouthGermanCredit.zip",
+    "version": "UCI 573, corrected South German Credit",
+    "verified": "2026-12-14",
+    "raw": {
+      "SouthGermanCredit.asc": "5f363343f356ca38a0236baab849e472846399b2176ccc5bd686483dd8a7562f"
+    },
+    "favourable": "kredit=1"
+  },
+  "compas": {
+    "url": "https://raw.githubusercontent.com/propublica/compas-analysis/bafff5da3f2e45eca6c2d5055faad269defd135a/compas-scores-two-years.csv",
+    "version": "bafff5da3f2e45eca6c2d5055faad269defd135a",
+    "verified": "2026-12-14",
+    "raw": {
+      "compas-scores-two-years.csv": "c451db85908b2f7fef1d83203bedf6b71ecda0d5af468d82ae62178f91d0cc7d"
+    },
+    "favourable": "two_year_recid=0"
+  },
+  "give_me_some_credit": {
+    "url": "https://www.kaggle.com/competitions/GiveMeSomeCredit/data",
+    "version": "User-supplied competition archive, labelled training member",
+    "verified": "2026-12-14",
+    "raw": {
+      "GiveMeSomeCredit.zip": "e7fab05b971f058cbf73df3839bae2e16ae366de41c142c55064344c0b9ccac8"
+    },
+    "favourable": "SeriousDlqin2yrs=0",
+    "members": {
+      "cs-training.csv": "1bd46da486a5708c58c7b01a034fae2a13b327f6f7b62ea7ba4fe3b5824b24ac",
+      "Data Dictionary.xls": "d388d6b11ed63fee95432048187c8c064b8ca38e40d7e8aab9edd36af240b092"
+    }
+  },
+  "loan_scm": {
+    "url": "https://github.com/charmlab/recourse/tree/130d72a5b51bc14b5e0a66e99d471a5145f7de7f",
+    "version": "Supplementary published SCM, existing local realization, seed 42",
+    "verified": "2026-12-14",
+    "raw": {
+      "loan_scm.csv": "95fe4cb705850cacdabea5d07970629eca231554bcc37818ddc0136e083c9e3a",
+      "loan_scm_exogenous_variables.csv": "b0fc874ab6c18e669be33d43c1e5d203245e0ce2607a939134dc4066c4c9d22c"
+    },
+    "favourable": "target=1"
+  }
+}

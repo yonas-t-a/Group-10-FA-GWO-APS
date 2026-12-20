@@ -1,0 +1,1179 @@
+{
+  "version": "weighted-development-v1",
+  "approval": "pending COMPAS coverage, mixed-type adequacy, NICE native constraint limits and explicit campaign authorization",
+  "implementation": "weighted-v1",
+  "configuration_ids": {
+    "FA-GWO-APS": "370ec9b7ab217c6fc84e8db7df2e505ddfdd86f93322cbb4ac93565516a6ad03",
+    "Wachter": "cb41d3c3b32528ee4e0b6cb9e6ea85fb3035e67010f340410b29b351d63a96c9",
+    "DiCE-G": "95fc29c3fe3ef94f15a29950f37a32b5de81958d8ca774777400f6f2cd286bd3",
+    "NICE": "a2751691f309a9ff3f9ac633248e8daded0537eb0cc07b00227b46132f9f7e0e",
+    "MOC": "f15a239cc65eebacdbf52dca20da830f3919b660f548efff472e053924cbdda2",
+    "MCCE": "0e2f881a6e1e9f9a951e80aab9dd52b1f3db806c6a0ec4abef1ef96438b98cf6",
+    "Penalty-GWO": "5295c9bd82a51ad14c0e27eb42185b86be63f941ae71ecd6bc0135e97ea11273",
+    "FA-GWO": "0cc9d9300b161aa8ac697e24a0241f9895b7414175a10a188de2e7bc18fa17f7",
+    "FA-GWO-APS-NoPrune": "9bff7c8330b07cd060151990ff0517bc22ee46143b98670f05ea24f142a956f8"
+  },
+  "source_project": "d2de1f1441a49fbad8e5d588da114901c02e103a4a1ca69a447980933ef3fc0d",
+  "reference_protocol": {
+    "version": "weighted-task2-v1",
+    "budget": 7500,
+    "smoke_budget": 250,
+    "smoke_seed": 1,
+    "repetitions": 30,
+    "reference_seed": 42,
+    "reference_cap": 1024,
+    "threshold": 0.5,
+    "desired": 1,
+    "knn": 5,
+    "lof": 20,
+    "classifiers": [
+      "lr",
+      "mlp"
+    ],
+    "primary": [
+      "adult",
+      "german_credit",
+      "compas",
+      "give_me_some_credit"
+    ],
+    "supplementary": [
+      "loan_scm"
+    ],
+    "comparators": [
+      "Wachter",
+      "DiCE-G",
+      "NICE",
+      "MOC"
+    ],
+    "optional": [
+      "MCCE"
+    ]
+  },
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "models": {
+    "models/adult/lr/model.joblib": "34d8d4dee19730bd4b0ba003b021600ed7db62f9b4d43e3806694123b4358c80",
+    "models/adult/mlp/model.joblib": "65012e38a6fa68eed7115c1776ff1e3ec4c36ef99dbcece2ea00b8ba9230c4c0",
+    "models/german_credit/lr/model.joblib": "c6c47086420cf6a149dfe129ba0f25b15616b549ff0a96df029aa4c0b4a8c4ce",
+    "models/german_credit/mlp/model.joblib": "d6e25916ac132f92afba79985a24fe50c7c76cdb7ae9eaaddb83f9c44b19e74d",
+    "models/compas/lr/model.joblib": "69d39f0d82d213f2cfcaf44f2f383be13a11d032233c406326cac0b2ee01f594",
+    "models/compas/mlp/model.joblib": "8a6ca1db2639f56a2505c6519b7de9ae4940adc3469d846a370cf2639a78953e",
+    "models/give_me_some_credit/lr/model.joblib": "c2c2d2e399e39690e8c8edfccddf2aa15c0e3fbc104559f81acbf6bca0923b43",
+    "models/give_me_some_credit/mlp/model.joblib": "f54221218f2ec336d068dded26f709fa02f299f924d34e2c3b721758999c6f12",
+    "models/loan_scm/lr/model.joblib": "420472181056698f7b55e48df79e83b868d8eca7949f74ebaa6c9c7d1c2ef02d",
+    "models/loan_scm/mlp/model.joblib": "a8a36d3ab06282571e41965527026aac8bb4d6789fe1ea61dcc53331d100df0e"
+  },
+  "held_out": {
+    "adult": {
+      "file": "data/factual_instances/experimental/adult.csv",
+      "sha256": "7cc6b7556fea26e4958aebe4bd0a1db3c4e22802d0eeb3889eb75f378db807f3",
+      "favorable": ">50K",
+      "training_sha256": "11671ae9cf05ce1e3de8fe039d5743053cf7399b501eb07161723f182cb9bcfd"
+    },
+    "german_credit": {
+      "file": "data/factual_instances/experimental/german_credit.csv",
+      "sha256": "4710e70e6f6b4d36f33ff2179d6cb5e46320760d397b8ace0766c1700e3d2349",
+      "favorable": "kredit=1",
+      "training_sha256": "0e4579da417ac1b7d1cf91bcda17e5615493659d8eb21148d93966ef949ba1c9"
+    },
+    "give_me_some_credit": {
+      "file": "data/factual_instances/experimental/give_me_some_credit.csv",
+      "sha256": "2850c6efc9390fa87d6aa5718f0c8d1764f975768dd1124ce137a06627ea6471",
+      "favorable": "SeriousDlqin2yrs=0",
+      "training_sha256": "ccc95ec8d4fb3ef6d5f9d65ace8c227268202fab6c2b5f627665b73f73592924"
+    },
+    "loan_scm": {
+      "file": "data/factual_instances/experimental/loan_scm.csv",
+      "sha256": "ba0ed7505fc4fd5c4bb0de3da96f9cf397cd4025345cc3ca422b6a4d26478f64",
+      "favorable": "target=1",
+      "training_sha256": "c360cbc14c065cb1106109c147f147e1e951761614723741d2eab54f5fa1f889"
+    },
+    "compas": {
+      "file": "data/factual_instances/experimental/compas.csv",
+      "sha256": "3fa0538b830a9f93bfbb7ec2f5110f786c595998992e3561945d1ec230306a6d",
+      "favorable": "two_year_recid=0",
+      "training_sha256": "973371a1c2eb88255864ca2a04cfb195e9d427c4c8cf12b66ec7d502d018f58f"
+    }
+  },
+  "constraints": {
+    "adult": {
+      "specs": {
+        "age": {
+          "immutable": true,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "bounds": [
+            17,
+            90
+          ],
+          "protected": false
+        },
+        "workclass": {
+          "immutable": false,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "levels": [
+            "Private",
+            "Self-emp-not-inc",
+            "Self-emp-inc",
+            "Federal-gov",
+            "Local-gov",
+            "State-gov",
+            "Without-pay",
+            "Never-worked"
+          ],
+          "protected": false
+        },
+        "education_num": {
+          "immutable": false,
+          "ordinal": true,
+          "precision": 0,
+          "tol": 1e-09,
+          "levels": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "protected": false
+        },
+        "marital_status": {
+          "immutable": false,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "levels": [
+            "Married-civ-spouse",
+            "Divorced",
+            "Never-married",
+            "Separated",
+            "Widowed",
+            "Married-spouse-absent",
+            "Married-AF-spouse"
+          ],
+          "protected": false
+        },
+        "occupation": {
+          "immutable": false,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "levels": [
+            "Tech-support",
+            "Craft-repair",
+            "Other-service",
+            "Sales",
+            "Exec-managerial",
+            "Prof-specialty",
+            "Handlers-cleaners",
+            "Machine-op-inspct",
+            "Adm-clerical",
+            "Farming-fishing",
+            "Transport-moving",
+            "Priv-house-serv",
+            "Protective-serv",
+            "Armed-Forces"
+          ],
+          "protected": false
+        },
+        "relationship": {
+          "immutable": false,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "levels": [
+            "Wife",
+            "Own-child",
+            "Husband",
+            "Not-in-family",
+            "Other-relative",
+            "Unmarried"
+          ],
+          "protected": false
+        },
+        "race": {
+          "immutable": true,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "levels": [
+            "White",
+            "Asian-Pac-Islander",
+            "Amer-Indian-Eskimo",
+            "Other",
+            "Black"
+          ],
+          "protected": true
+        },
+        "sex": {
+          "immutable": true,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "levels": [
+            "Female",
+            "Male"
+          ],
+          "protected": true
+        },
+        "capital_gain": {
+          "immutable": false,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "bounds": [
+            0,
+            99999
+          ],
+          "protected": false
+        },
+        "capital_loss": {
+          "immutable": false,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "bounds": [
+            0,
+            4356
+          ],
+          "protected": false
+        },
+        "hours_per_week": {
+          "immutable": false,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "bounds": [
+            1,
+            99
+          ],
+          "protected": false
+        },
+        "native_country": {
+          "immutable": true,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "levels": [
+            "United-States",
+            "Cambodia",
+            "England",
+            "Puerto-Rico",
+            "Canada",
+            "Germany",
+            "Outlying-US(Guam-USVI-etc)",
+            "India",
+            "Japan",
+            "Greece",
+            "South",
+            "China",
+            "Cuba",
+            "Iran",
+            "Honduras",
+            "Philippines",
+            "Italy",
+            "Poland",
+            "Jamaica",
+            "Vietnam",
+            "Mexico",
+            "Portugal",
+            "Ireland",
+            "France",
+            "Dominican-Republic",
+            "Laos",
+            "Ecuador",
+            "Taiwan",
+            "Haiti",
+            "Columbia",
+            "Hungary",
+            "Guatemala",
+            "Nicaragua",
+            "Scotland",
+            "Thailand",
+            "Yugoslavia",
+            "El-Salvador",
+            "Trinadad&Tobago",
+            "Peru",
+            "Hong",
+            "Holand-Netherlands"
+          ],
+          "protected": false
+        }
+      },
+      "protected": [
+        "race",
+        "sex"
+      ],
+      "config": null
+    },
+    "german_credit": {
+      "specs": {
+        "laufkont": {
+          "immutable": false,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "levels": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "protected": false
+        },
+        "laufzeit": {
+          "immutable": false,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "bounds": [
+            4,
+            60
+          ],
+          "protected": false
+        },
+        "moral": {
+          "immutable": false,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "levels": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "protected": false
+        },
+        "verw": {
+          "immutable": false,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "levels": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "protected": false
+        },
+        "hoehe": {
+          "immutable": false,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "bounds": [
+            250,
+            15945
+          ],
+          "protected": false
+        },
+        "sparkont": {
+          "immutable": false,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "levels": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "protected": false
+        },
+        "beszeit": {
+          "immutable": false,
+          "ordinal": true,
+          "precision": 0,
+          "tol": 1e-09,
+          "levels": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "protected": false
+        },
+        "rate": {
+          "immutable": false,
+          "ordinal": true,
+          "precision": 0,
+          "tol": 1e-09,
+          "levels": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "protected": false
+        },
+        "famges": {
+          "immutable": false,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "levels": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "protected": true
+        },
+        "buerge": {
+          "immutable": false,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "levels": [
+            1,
+            2,
+            3
+          ],
+          "protected": false
+        },
+        "wohnzeit": {
+          "immutable": false,
+          "ordinal": true,
+          "precision": 0,
+          "tol": 1e-09,
+          "levels": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "protected": false
+        },
+        "verm": {
+          "immutable": false,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "levels": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "protected": false
+        },
+        "alter": {
+          "immutable": true,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "bounds": [
+            19,
+            75
+          ],
+          "protected": true
+        },
+        "weitkred": {
+          "immutable": false,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "levels": [
+            1,
+            2,
+            3
+          ],
+          "protected": false
+        },
+        "wohn": {
+          "immutable": false,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "levels": [
+            1,
+            2,
+            3
+          ],
+          "protected": false
+        },
+        "bishkred": {
+          "immutable": false,
+          "ordinal": true,
+          "precision": 0,
+          "tol": 1e-09,
+          "levels": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "protected": false
+        },
+        "beruf": {
+          "immutable": false,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "levels": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "protected": false
+        },
+        "pers": {
+          "immutable": false,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "levels": [
+            1,
+            2
+          ],
+          "protected": false
+        },
+        "telef": {
+          "immutable": false,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "levels": [
+            1,
+            2
+          ],
+          "protected": false
+        },
+        "gastarb": {
+          "immutable": false,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "levels": [
+            1,
+            2
+          ],
+          "protected": true
+        }
+      },
+      "protected": [
+        "alter",
+        "famges",
+        "gastarb"
+      ],
+      "config": null
+    },
+    "give_me_some_credit": {
+      "specs": {
+        "RevolvingUtilizationOfUnsecuredLines": {
+          "immutable": false,
+          "protected": false,
+          "ordinal": false,
+          "precision": 9,
+          "tol": 1e-10,
+          "direction": "decrease_only",
+          "bounds": [
+            0.0,
+            29110.0
+          ]
+        },
+        "age": {
+          "immutable": true,
+          "protected": true,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "direction": "either",
+          "bounds": [
+            21.0,
+            109.0
+          ]
+        },
+        "NumberOfTime30-59DaysPastDueNotWorse": {
+          "immutable": true,
+          "protected": false,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "direction": "either",
+          "bounds": [
+            0.0,
+            13.0
+          ]
+        },
+        "DebtRatio": {
+          "immutable": false,
+          "protected": false,
+          "ordinal": false,
+          "precision": 9,
+          "tol": 1e-10,
+          "direction": "decrease_only",
+          "bounds": [
+            0.0,
+            329664.0
+          ]
+        },
+        "MonthlyIncome": {
+          "immutable": true,
+          "protected": false,
+          "ordinal": false,
+          "precision": 2,
+          "tol": 1e-09,
+          "direction": "either",
+          "bounds": [
+            0.0,
+            3008750.0
+          ]
+        },
+        "NumberOfOpenCreditLinesAndLoans": {
+          "immutable": true,
+          "protected": false,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "direction": "either",
+          "bounds": [
+            0.0,
+            58.0
+          ]
+        },
+        "NumberOfTimes90DaysLate": {
+          "immutable": true,
+          "protected": false,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "direction": "either",
+          "bounds": [
+            0.0,
+            14.0
+          ]
+        },
+        "NumberRealEstateLoansOrLines": {
+          "immutable": true,
+          "protected": false,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "direction": "either",
+          "bounds": [
+            0.0,
+            54.0
+          ]
+        },
+        "NumberOfTime60-89DaysPastDueNotWorse": {
+          "immutable": true,
+          "protected": false,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "direction": "either",
+          "bounds": [
+            0.0,
+            11.0
+          ]
+        },
+        "NumberOfDependents": {
+          "immutable": true,
+          "protected": false,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "direction": "either",
+          "bounds": [
+            0.0,
+            20.0
+          ]
+        }
+      },
+      "protected": [
+        "age"
+      ],
+      "config": null
+    },
+    "loan_scm": {
+      "specs": {
+        "gender": {
+          "immutable": true,
+          "protected": true,
+          "ordinal": false,
+          "precision": 12,
+          "tol": 1e-09,
+          "directly_actionable": false,
+          "indirectly_changeable": false,
+          "levels": [
+            0,
+            1
+          ]
+        },
+        "age": {
+          "immutable": true,
+          "protected": false,
+          "ordinal": false,
+          "precision": 12,
+          "tol": 1e-09,
+          "directly_actionable": false,
+          "indirectly_changeable": false,
+          "bounds": [
+            -24.53562075807965,
+            47.81722342191496
+          ]
+        },
+        "education": {
+          "immutable": false,
+          "protected": false,
+          "ordinal": false,
+          "precision": 12,
+          "tol": 1e-09,
+          "directly_actionable": true,
+          "indirectly_changeable": false,
+          "bounds": [
+            -0.41034187726242655,
+            0.35272092027227997
+          ]
+        },
+        "loan_amount": {
+          "immutable": false,
+          "protected": false,
+          "ordinal": false,
+          "precision": 12,
+          "tol": 1e-09,
+          "directly_actionable": true,
+          "indirectly_changeable": false,
+          "bounds": [
+            -18.280439117092342,
+            7.9816824091558285
+          ]
+        },
+        "loan_duration": {
+          "immutable": false,
+          "protected": false,
+          "ordinal": false,
+          "precision": 12,
+          "tol": 1e-09,
+          "directly_actionable": false,
+          "indirectly_changeable": true,
+          "bounds": [
+            -15.976524472036829,
+            12.9951361048264
+          ]
+        },
+        "income": {
+          "immutable": false,
+          "protected": false,
+          "ordinal": false,
+          "precision": 12,
+          "tol": 1e-09,
+          "directly_actionable": true,
+          "indirectly_changeable": true,
+          "bounds": [
+            -7.523011748502338,
+            10.455818545925887
+          ]
+        },
+        "savings": {
+          "immutable": false,
+          "protected": false,
+          "ordinal": false,
+          "precision": 12,
+          "tol": 1e-09,
+          "directly_actionable": true,
+          "indirectly_changeable": true,
+          "bounds": [
+            -19.978120442450184,
+            16.67025387187202
+          ]
+        }
+      },
+      "protected": [
+        "gender"
+      ],
+      "config": {
+        "id": "loan_scm",
+        "upstream": "german-credit",
+        "repository": "https://github.com/charmlab/recourse",
+        "commit": "130d72a5b51bc14b5e0a66e99d471a5145f7de7f",
+        "license": "MIT",
+        "citation": "Karimi, von Kügelgen, Schölkopf and Valera, NeurIPS 2020, Appendix E.1.2",
+        "seed": 42,
+        "topological_order": [
+          "gender",
+          "age",
+          "education",
+          "loan_amount",
+          "loan_duration",
+          "income",
+          "savings"
+        ],
+        "nodes": [
+          {
+            "name": "gender",
+            "upstream": "x1",
+            "parents": "",
+            "equation": "u1",
+            "noise": "Bernoulli(.5)",
+            "domain": "{0,1}",
+            "type": "binary",
+            "immutable": true,
+            "protected": true,
+            "directly_actionable": false,
+            "indirectly_changeable": false,
+            "direction": "no direct action"
+          },
+          {
+            "name": "age",
+            "upstream": "x2",
+            "parents": "",
+            "equation": "u2-35",
+            "noise": "Gamma(shape=10,scale=3.5)",
+            "domain": "(-35,infinity)",
+            "type": "continuous",
+            "immutable": true,
+            "protected": false,
+            "directly_actionable": false,
+            "indirectly_changeable": false,
+            "direction": "no direct action"
+          },
+          {
+            "name": "education",
+            "upstream": "x3",
+            "parents": "gender,age",
+            "equation": "sigmoid(-1+.5*G+sigmoid(.1*A)+u3)-.5",
+            "noise": "Normal(0,sd=.5)",
+            "domain": "(-.5,.5)",
+            "type": "continuous",
+            "immutable": false,
+            "protected": false,
+            "directly_actionable": true,
+            "indirectly_changeable": false,
+            "direction": "either within domain"
+          },
+          {
+            "name": "loan_amount",
+            "upstream": "x4",
+            "parents": "gender,age",
+            "equation": "1-.01*(A-5)^2+G+u4",
+            "noise": "Normal(0,sd=2)",
+            "domain": "real",
+            "type": "continuous",
+            "immutable": false,
+            "protected": false,
+            "directly_actionable": true,
+            "indirectly_changeable": false,
+            "direction": "either within domain"
+          },
+          {
+            "name": "loan_duration",
+            "upstream": "x5",
+            "parents": "gender,age,loan_amount",
+            "equation": "-1+.1*A+2*G+L+u5",
+            "noise": "Normal(0,sd=3)",
+            "domain": "real",
+            "type": "continuous",
+            "immutable": false,
+            "protected": false,
+            "directly_actionable": false,
+            "indirectly_changeable": true,
+            "direction": "no direct action"
+          },
+          {
+            "name": "income",
+            "upstream": "x6",
+            "parents": "gender,age,education",
+            "equation": "-4+.1*(A+35)+2*G+G*E+u6",
+            "noise": "Normal(0,sd=2)",
+            "domain": "real",
+            "type": "continuous",
+            "immutable": false,
+            "protected": false,
+            "directly_actionable": true,
+            "indirectly_changeable": true,
+            "direction": "either within domain"
+          },
+          {
+            "name": "savings",
+            "upstream": "x7",
+            "parents": "income",
+            "equation": "-4+1.5*max(I,0)+u7",
+            "noise": "Normal(0,sd=5)",
+            "domain": "real",
+            "type": "continuous",
+            "immutable": false,
+            "protected": false,
+            "directly_actionable": true,
+            "indirectly_changeable": true,
+            "direction": "either within domain"
+          }
+        ],
+        "target": "Bernoulli(sigmoid(.3*(-L-D+I+S+I*S))); store independent uniform for paired replay",
+        "cost": "L2 norm of direct changes divided by feature training ranges; main.py measureActionCost, norm_type=2",
+        "constraints": "Domain and full same-noise structural replay; duration changes only downstream. No one-sided restrictions specified.",
+        "limitations": "Stylized centered units. No calibration to real currency or individual effort.",
+        "sources": [
+          "loadSCM.py",
+          "distributions.py",
+          "_data_main/process_synthetic_data.py",
+          "main.py",
+          "loadData.py",
+          "loadModel.py",
+          "sandbox.sh"
+        ],
+        "sha256": {
+          "loan_scm.csv": "95fe4cb705850cacdabea5d07970629eca231554bcc37818ddc0136e083c9e3a",
+          "loan_scm_exogenous_variables.csv": "b0fc874ab6c18e669be33d43c1e5d203245e0ce2607a939134dc4066c4c9d22c"
+        }
+      }
+    },
+    "compas": {
+      "specs": {
+        "age": {
+          "immutable": true,
+          "protected": true,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "direction": "either",
+          "bounds": [
+            16.0,
+            94.0
+          ]
+        },
+        "sex": {
+          "immutable": true,
+          "protected": true,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "direction": "either",
+          "levels": [
+            "Female",
+            "Male"
+          ]
+        },
+        "race": {
+          "immutable": true,
+          "protected": true,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "direction": "either",
+          "levels": [
+            "African-American",
+            "Asian",
+            "Caucasian",
+            "Hispanic",
+            "Native American",
+            "Other"
+          ]
+        },
+        "priors_count": {
+          "immutable": true,
+          "protected": false,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "direction": "either",
+          "bounds": [
+            0.0,
+            38.0
+          ]
+        },
+        "juv_fel_count": {
+          "immutable": true,
+          "protected": false,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "direction": "either",
+          "bounds": [
+            0.0,
+            10.0
+          ]
+        },
+        "juv_misd_count": {
+          "immutable": true,
+          "protected": false,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "direction": "either",
+          "bounds": [
+            0.0,
+            12.0
+          ]
+        },
+        "juv_other_count": {
+          "immutable": true,
+          "protected": false,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "direction": "either",
+          "bounds": [
+            0.0,
+            5.0
+          ]
+        },
+        "c_charge_degree": {
+          "immutable": true,
+          "protected": false,
+          "ordinal": false,
+          "precision": 0,
+          "tol": 1e-09,
+          "direction": "either",
+          "levels": [
+            "F",
+            "M"
+          ]
+        }
+      },
+      "protected": [
+        "age",
+        "sex",
+        "race"
+      ],
+      "config": null
+    }
+  },
+  "metrics": {
+    "success_pct": [
+      "max",
+      "Valid and admissible, including replay when applicable, per attempt"
+    ],
+    "validity_pct": [
+      "max",
+      "Independently predicted favorable per attempt"
+    ],
+    "satisfaction_pct": [
+      "max",
+      "Feasible per returned candidate"
+    ],
+    "changed": [
+      "min",
+      "Semantic L0 count per actionable success"
+    ],
+    "minimal_pct": [
+      "max",
+      "No single restoration preserves validity and feasibility per success"
+    ],
+    "gower": [
+      "min",
+      "Mixed Gower distance per success"
+    ],
+    "mad": [
+      "min",
+      "L1 divided by training MAD with range then unit fallback, nominal mismatch per success"
+    ],
+    "knn": [
+      "min",
+      "Mean Gower to five target-label training neighbors per success"
+    ],
+    "lof": [
+      "min",
+      "Negative novelty score_samples, 20 Manhattan neighbors across training classes per success"
+    ],
+    "queries": [
+      "min",
+      "Actual generation rows per attempt"
+    ],
+    "generation_s": [
+      "min",
+      "Online seconds per attempt including model-dependent preparation"
+    ],
+    "causal_pct": [
+      "max",
+      "Same-noise replay consistency per favorable checkable Loan return"
+    ],
+    "fidelity": [
+      "max",
+      "Descriptive local agreement near the factual for valid outputs"
+    ]
+  },
+  "statistics": {
+    "primary": "success_pct",
+    "secondary": [
+      "validity_pct",
+      "satisfaction_pct",
+      "changed",
+      "minimal_pct",
+      "gower",
+      "mad",
+      "knn",
+      "lof",
+      "queries",
+      "generation_s",
+      "causal_pct"
+    ],
+    "unit": "Factual within each dataset and classifier. Never count repeated seeds as independent people.",
+    "summaries": "Mean and sample SD of the 30 seed-level condition means plus factual-level means, condition sizes, eligible observations and matched n. Undefined observations remain NA.",
+    "pairing": "Pair by factual, model and seed before averaging within factual. For conditional endpoints use common eligible seeds only. Pair one deterministic NICE value with the stochastic factual mean where NICE is eligible. Timing runs never enter solution inference.",
+    "test": "Two-sided paired Wilcoxon signed ranks on oriented factual means. Drop zero differences, rank ties by average, all zeros p=1. Exact sign enumeration for up to 20 nonzero differences, otherwise tie-corrected asymptotic with continuity correction. No test with fewer than two eligible pairs.",
+    "families": "Holm jointly over required comparator x actionable primary dataset x classifier for the primary endpoint. Separate Holm family per secondary endpoint across those same contrasts. Separate families by endpoint for optional MCCE, Loan, and ablations vs full. Keep unavailable planned comparisons in family size as p=1 without reporting a test.",
+    "alpha": 0.05,
+    "decision": "Adjusted p strictly below 0.05 and signed rank direction. + superior full FA-GWO-APS, − inferior, = no difference detected, NA untestable. Nonsignificance does not establish equivalence.",
+    "effects": "Matched rank-biserial (positive favors full FA-GWO-APS), paired original-unit mean difference, unadjusted percentile 95% CI resampling paired factual blocks 10000 times, RNG seed 42. No CI with fewer than two pairs.",
+    "structural": "Report COMPAS descriptively, exclude structural zeros from search rankings and tests.",
+    "failures": "Keep all legitimate unsuccessful attempts in unconditional denominators. Retain validity for violating returns. Infrastructure errors remain missing pending retry. No quality imputation."
+  },
+  "outputs": 1,
+  "threshold": 0.5,
+  "favorable_class": 1,
+  "structural": "All eight COMPAS features fixed. Apply immediate infeasibility stop equally to all methods. Log one unsuccessful record per planned attempt, zero generation rows.",
+  "analysis": "Report four primary datasets including separate structural COMPAS, three searchable primary datasets, supplementary Loan SCM, optional MCCE separately.",
+  "nice": "Deterministic solution once. Optional 29 extra physical timings plus original execution. No stochastic solution variance.",
+  "cache": "Per attempt, exact ordered semantic tuple. Count only uncached prediction rows, reject whole unaffordable batches. Never share model predictions. Reconcile internal weighted ledger with outer rows.",
+  "audit": "Fresh post-return predictions. No optimization feedback. Complete training references, sample up to 1024 with seed 42 for evaluation kNN and LOF. First hits include paid initialization rows.",
+  "limits": "At most 200 new trials per slot per version. Stop dispatch at 1200 seconds plus in-flight work. Preserve and mount checksum-verified outputs before advancing."
+}

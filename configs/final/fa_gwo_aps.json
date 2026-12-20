@@ -1,0 +1,61 @@
+{
+  "version": "weighted-development-v1",
+  "method": "FA-GWO-APS",
+  "source": "weighted-v1",
+  "provenance": [
+    {
+      "method": "FA-GWO-APS",
+      "source": "src/algorithms/weighted",
+      "revision": "unchanged local sources",
+      "version": "weighted-v1",
+      "license": "project terms",
+      "dependencies": "requirements.txt",
+      "integration": "Direct generator and all four existing variants. Reconcile singleton cache with the common ledger."
+    }
+  ],
+  "configuration": "reference",
+  "budget": 7500,
+  "parameters": {
+    "lambda_man": 0.25,
+    "lambda_spar": 0.25,
+    "knn_k": 5,
+    "threshold": 0.5,
+    "population_size": 30,
+    "initial_a": 2.0,
+    "restart_probability": 0.05,
+    "initial_operator_credit": 0.5,
+    "minimum_operator_probability": 0.2,
+    "credit_learning_rate": 0.1,
+    "credit_epsilon": 1e-12,
+    "initial_mesh": 0.1,
+    "maximum_mesh": 0.1,
+    "minimum_mesh": 0.00625,
+    "mesh_expansion_factor": 2.0,
+    "mesh_contraction_factor": 0.5,
+    "sufficient_decrease_coefficient": 0.0001,
+    "discrete_acceptance_tolerance": 1e-12,
+    "generation_budget": 7500,
+    "search_budget_fraction": 0.8,
+    "proposal_limit_multiplier": 100,
+    "reference_initialization_count": 15,
+    "maximum_initialization_attempts": 300,
+    "random_seed": 42,
+    "constraint_penalty": 10.0,
+    "validity_penalty": 10.0
+  },
+  "stochastic": true,
+  "integration": "Complete target-label training references and feasible projection. Fresh adaptive state.",
+  "selection": "Best feasible favorable archived weighted objective, then restoration. Stop on phase row limits, proposal cap or exhausted domain.",
+  "metering": "One fresh ledger per attempt. All model-dependent preparation, selection and generation charged.",
+  "limits": {
+    "search": 6000,
+    "refine": 1500
+  },
+  "objective": "Gower + lambda_man * mean Gower to k closest target-class training cases + lambda_spar * semantic L0",
+  "control": "Three leaders, a = initial_a * (1 - search rows/search cap). No iteration limit. One child per transition.",
+  "initialization": "Draw reference positions from complete training rows with favorable observed label, then uniform latent draws. Encode admissible projected values. Pad short packs with the factual.",
+  "proposal_limit": 750000,
+  "mesh": "Contract only after a full unsuccessful poll. Retire below minimum.",
+  "seed_policy": "Trial seed overrides default random_seed. Use fixed reference sample seed 42.",
+  "configuration_id": "370ec9b7ab217c6fc84e8db7df2e505ddfdd86f93322cbb4ac93565516a6ad03"
+}

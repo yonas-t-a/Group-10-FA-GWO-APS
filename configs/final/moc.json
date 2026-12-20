@@ -1,0 +1,47 @@
+{
+  "version": "weighted-development-v1",
+  "method": "MOC",
+  "source": "counterfactuals-1.0.0",
+  "provenance": [
+    {
+      "method": "MOC",
+      "source": "https://github.com/dandls/counterfactuals",
+      "revision": "0748e95300edd30001ec3e173cd8a1b8511b5d99",
+      "version": "counterfactuals 1.0.0",
+      "license": "LGPL-3",
+      "dependencies": "R 4.5.2 and configs/moc-linux.sha256",
+      "integration": "Inspected author sources. MOCClassif.R and moc_algo.R identical to CRAN release files."
+    },
+    {
+      "method": "MOC runtime",
+      "source": "https://github.com/cran/counterfactuals",
+      "revision": "93832609fb8957c636ce4ed48edef940378f738c",
+      "version": "1.0.0",
+      "license": "LGPL-3",
+      "dependencies": "iml 0.11.4, bbotk 1.13.1, miesmuschel 0.0.4-3, paradox 1.0.1, StatMatch 1.4.3, jsonlite 2.0.0",
+      "integration": "Posit binary. Row callback, native random initialization, fixed features and numeric bounds, completed-generation Pareto archive."
+    }
+  ],
+  "configuration": "MOC",
+  "budget": 7500,
+  "parameters": {
+    "mu": 20,
+    "n_generations": 175,
+    "termination_crit": "gens",
+    "init_strategy": "random",
+    "k": 1,
+    "distance_function": "gower",
+    "use_conditional_mutator": false,
+    "p_rec": 0.71,
+    "p_rec_gen": 0.62,
+    "p_mut": 0.73,
+    "p_mut_gen": 0.5,
+    "p_mut_use_orig": 0.4
+  },
+  "stochastic": true,
+  "integration": "Official R MOCClassif with paid Python predictor, four native objectives, fixed fields and numeric directions. No general transitions or SCM repair.",
+  "selection": "On complete Pareto archives require zero target distance, then native Gower, changes, training distance and serialized values. Generation ceiling or unaffordable batch.",
+  "metering": "One fresh ledger per attempt. All model-dependent preparation, selection and generation charged.",
+  "training_reference": "sample min(complete training rows,1024), random_state=42",
+  "configuration_id": "f15a239cc65eebacdbf52dca20da830f3919b660f548efff472e053924cbdda2"
+}

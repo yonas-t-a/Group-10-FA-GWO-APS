@@ -1,0 +1,48 @@
+{
+  "version": "weighted-development-v1",
+  "method": "DiCE-G",
+  "source": "dice-ml-0.12-8a3aea404f85",
+  "provenance": [
+    {
+      "method": "DiCE-G",
+      "source": "https://github.com/interpretml/DiCE",
+      "revision": "8a3aea404f857fa599bfa7da663d94823b674688",
+      "version": "dice-ml 0.12",
+      "license": "MIT",
+      "dependencies": "raiutils 0.4.2 and requirements.txt",
+      "integration": "Semantic sklearn callback, native genetic with metered training donors, numeric precision and singleton termination."
+    }
+  ],
+  "configuration": "DiCE-G",
+  "budget": 7500,
+  "parameters": {
+    "initialization": "kdtree",
+    "maxiterations": 500,
+    "posthoc_sparsity_param": 0.1
+  },
+  "stochastic": true,
+  "integration": "Official genetic search. Paid KD initialization on the sampled complete reference. Mutable ranges, directional limits and singleton terminal handling. No SCM repair.",
+  "selection": "One native output, native convergence or iteration ceiling, singleton or budget stop.",
+  "metering": "One fresh ledger per attempt. All model-dependent preparation, selection and generation charged.",
+  "training_reference": "sample min(complete training rows,1024), random_state=42",
+  "native_defaults": {
+    "proximity_weight": 0.2,
+    "sparsity_weight": 0.2,
+    "diversity_weight": 5.0,
+    "categorical_penalty": 0.1,
+    "algorithm": "DiverseCF",
+    "yloss_type": "hinge_loss",
+    "diversity_loss_type": "dpp_style:inverse_dist",
+    "feature_weights": "inverse_mad",
+    "stopping_threshold": 0.5,
+    "posthoc_sparsity_algorithm": "binary",
+    "thresh": 0.01,
+    "verbose": false
+  },
+  "total_CFs": 1,
+  "desired_class": 1,
+  "features_to_vary": "mutable",
+  "permitted_range": "training bounds, legal transitions and directions",
+  "method_name": "genetic",
+  "configuration_id": "95fc29c3fe3ef94f15a29950f37a32b5de81958d8ca774777400f6f2cd286bd3"
+}
