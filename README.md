@@ -5,12 +5,12 @@
 ```text
 configs/
   publication.json           Active datasets, methods, seeds and model-query cap
-  publication/               Source checksums, baseline versions and metric policy
+  publication/               Checksums, validation scores, versions and metric policy
   final/                     Frozen settings and four ablation variants
   main.json, ablation.json   Historical dependencies of the frozen source
 data/
   COPYRIGHT.md               Attribution, access terms and official downloads
-  download.py                Fetch and verify external inputs
+  download.py                Verify or restore two raw inputs
   metadata/                  Source provenance and feature rules
   raw/                       Benchmark inputs
   processed/                 Archived preprocessing artifacts
@@ -32,9 +32,9 @@ experiments/
   reporting/                 Paired statistics and plotting
 tests/                       Synthetic, release and integration tests
 docs/licenses/               Third-party notices
-inputs/                      Local verified worker inputs
+inputs/                      Verified worker inputs and local summaries
 reproduced/                  Local trial checkpoints
-results/                     Generated locally
+results/                     Published results and regenerated outputs
   main/                      Comparison CSVs by classifier, method and seed
   ablation/                  Matched ablation CSVs
   statistics/                Validated trials and statistical comparisons
@@ -45,35 +45,50 @@ results/                     Generated locally
 
 ## Commands
 
-### Install and verify
+### Verify and reproduce the published analysis
 
-Use Python 3.13 and Git. The pinned MOC installer requires x86-64 Linux and R 4.5.x or 4.6.x.
+Use Bash and Python 3.13 from the repository root. The checkout includes the four benchmark datasets, all eight frozen pipelines and the published results. Review [dataset terms](data/COPYRIGHT.md) and load only trusted model files.
 
 ```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements-report.txt
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install --timeout 120 -r requirements-report.txt
+python -m pip check
+python data/download.py --check
 ./reproduce.sh verify
+(cd results && sha256sum --quiet -c SHA256SUMS)
+./reproduce.sh report
+```
+
+Check the release hashes **before** regeneration. The report verifies the published trial files, recomputes statistics and rebuilds tables and figures in place. Graphics metadata and font rendering can vary by environment. This step needs no R installation, refitting or new searches.
+
+```bash
+./reproduce.sh statistics    # validate both analyses and recompute paired statistics
+./reproduce.sh tables        # rebuild LaTeX rows
+./reproduce.sh figures       # regenerate plot inputs, PDF and SVG files
+```
+
+### Prepare for local execution
+
+For the full test suite and new searches, install Git, curl and R 4.5.x or 4.6.x on x86-64 Linux. Setup downloads pinned baseline code and R packages into `.upstream/`.
+
+```bash
 ./reproduce.sh setup
 ./reproduce.sh test
-./reproduce.sh full --plan
-./reproduce.sh full --sample
+./reproduce.sh preprocess                     # all four datasets and model summaries
+./reproduce.sh full --plan                    # counts only
+./reproduce.sh full --sample                  # four variants on synthetic inputs
 ```
 
-Verification checks all eight frozen LR and MLP pipelines. No refitting is required. Setup installs the pinned upstream code and R library into `.upstream/`. The sample exercises all four variants on synthetic inputs.
+Preprocessing reconstructs the frozen inputs locally. To handle numerical differences between linear algebra libraries, it checks recomputed validation probabilities against the archived values within an absolute tolerance of `1e-12` before writing the archived precision. All prepared worker inputs must still match their frozen checksums.
 
-### Prepare the frozen inputs
-
-Review [dataset copyright and official downloads](data/COPYRIGHT.md). For Give Me Some Credit, authenticate the Kaggle CLI or place the original ZIP in `data/raw/` as described there. Only load trusted model artifacts.
+Local summaries go to `inputs/tables/` to preserve the published validation and timing columns. The report uses the original summaries in `results/tables/`. Very close prediction scores can change rank across numerical libraries. In a clean installation, COMPAS MLP test ROC-AUC differed by 0.00000264 with no classification changes.
 
 ```bash
-python data/download.py                    # download missing COMPAS and Give Me Some Credit data
-python data/download.py --check            # verify both raw files offline
-./reproduce.sh preprocess --dataset adult   # one dataset
-./reproduce.sh preprocess                   # all four, plus dataset and classifier tables
-./reproduce.sh train --jobs 3               # optional independent refits in models/refit/
+python data/download.py                       # optional, restore missing raw inputs
+./reproduce.sh preprocess --dataset adult     # optional, prepare one dataset
+./reproduce.sh train --jobs 3                 # optional, independent refits in models/refit/
 ```
-
-Refits leave frozen files unchanged. Only pipelines and prepared inputs matching the frozen checksums can enter the evaluation.
 
 ### Run locally
 
@@ -86,11 +101,11 @@ Refits leave frozen files unchanged. Only pipelines and prepared inputs matching
 
 Choose datasets and methods from `configs/publication.json` and variants from `configs/final/ablation_variants.json`. Omit the seed for NICE. The comparison uses 30 stochastic seeds and the matched ablation uses the first 15. COMPAS receives structural checks only. The cap is 7,500 online predictive rows per attempt.
 
-Full execution requires all four prepared datasets. It resumes verified local JSON checkpoints, reuses full-method controls and replaces the corresponding generated CSVs. Run a single writer per trial. Example output is `results/main/adult-lr-fa-gwo-aps-seed-01.csv`.
+Use a separate checkout for new runs. Full execution requires all four prepared datasets. It resumes verified local JSON checkpoints, reuses full-method controls and replaces the corresponding generated CSVs. Run a single writer per trial. Example output is `results/main/adult-lr-fa-gwo-aps-seed-01.csv`.
 
 ### Replay an authorized archive without generation
 
-Use a separate clean checkout for archive replay. Export validates both complete CSVs and writes the per-seed files. Archive CSVs do not serve as execution checkpoints.
+For an archive with original factual IDs, use a separate checkout. Skip export for the included publication files. Export validates both complete CSVs and writes the per-seed files. Archive CSVs do not serve as execution checkpoints.
 
 ```text
 <statistics-directory>/Phase5_Main_Results_30seed.csv
@@ -99,10 +114,7 @@ Use a separate clean checkout for archive replay. Export validates both complete
 
 ```bash
 ./reproduce.sh export /path/to/statistics-directory
-./reproduce.sh statistics   # recombine and validate per-seed files, compute paired statistics
-./reproduce.sh figures      # regenerate from statistics
-./reproduce.sh tables       # also needs Datasets.csv and Predictive_models.csv
-./reproduce.sh report       # statistics, tables and figures together
+./reproduce.sh report
 ```
 
-For tables, run the complete preprocessing command or place the corresponding archived `Datasets.csv` and `Predictive_models.csv` in `results/tables/`.
+Report generation rejects mixed publication and local files. For local records, it verifies original cohort identities and requires both complete analyses. Use the matching dataset and model summaries in `results/tables/`.

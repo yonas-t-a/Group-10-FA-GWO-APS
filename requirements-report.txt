@@ -1,2 +1,3 @@
 -r requirements.txt
 statsmodels==0.14.4
+Bottleneck==1.4.2

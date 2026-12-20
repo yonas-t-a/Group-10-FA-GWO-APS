@@ -7,7 +7,8 @@ from unittest.mock import patch
 
 import pandas as pd
 
-from experiments import run
+from experiments import import_snapshot, report_data, run
+from experiments.prepare_benchmarks import validation_scores
 from experiments.full import plan
 from experiments.report_data import FULL, assignment, blocks, filename
 from experiments.reporting.portable_stats import matched_values, signed_ranks
@@ -67,3 +68,60 @@ class ReleaseTests(unittest.TestCase):
         result = signed_ranks(paired.queries_full - paired.queries_other, -1)
         self.assertEqual(result["n"], 2)
         self.assertEqual(result["rank_biserial"], 1)
+
+    def test_publication_requires_consistent_files(self):
+        block = ("adult", "lr", FULL, 1)
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            with (
+                patch.object(import_snapshot, "RESULTS", root),
+                patch.object(report_data, "RESULTS", root),
+                patch.object(import_snapshot, "blocks", return_value=[block]),
+            ):
+                (root / "statistics").mkdir()
+                files = []
+                for stage, name in report_data.NAMES.items():
+                    (root / stage).mkdir()
+                    files.extend([filename(stage, *block), root / "statistics" / name])
+                main, combined, ablation, _ = files
+                (root / "tables").mkdir()
+                files.extend(
+                    root / "tables" / name
+                    for name in ("Datasets.csv", "Predictive_models.csv")
+                )
+                for path in files:
+                    path.write_text("published")
+                (root / "SHA256SUMS").write_text(
+                    "".join(
+                        f"{import_snapshot.digest(path)}  {path.relative_to(root)}\n"
+                        for path in files
+                    )
+                )
+                self.assertTrue(import_snapshot.published_snapshot())
+                combined.write_text("modified")
+                with self.assertRaisesRegex(ValueError, "publication table"):
+                    import_snapshot.published_snapshot()
+                combined.write_text("published")
+                main.write_text("local")
+                with self.assertRaisesRegex(ValueError, "Mixed"):
+                    import_snapshot.published_snapshot()
+                ablation.write_text("local")
+                self.assertFalse(import_snapshot.published_snapshot())
+                ablation.unlink()
+                with self.assertRaisesRegex(ValueError, "Missing results"):
+                    import_snapshot.published_snapshot()
+
+    def test_validation_precision(self):
+        saved = pd.read_csv(
+            Path(__file__).resolve().parents[1]
+            / "configs/publication/validation_probabilities.csv",
+            float_precision="round_trip",
+        )
+        scores = saved.loc[saved.dataset.eq("adult")].drop(columns="dataset")
+        self.assertTrue(
+            (validation_scores("adult", scores + 1e-16) == scores.values).all()
+        )
+        with self.assertRaises(AssertionError):
+            validation_scores("adult", scores + 1e-6)
+        with self.assertRaisesRegex(ValueError, "cohort size"):
+            validation_scores("adult", scores.iloc[:-1])

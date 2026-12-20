@@ -15,7 +15,7 @@ case "$command_name" in
     verify) "$py" -m experiments.verify ;;
     setup)
         "$py" -m experiments.setup_baselines "$@"
-        "$py" -m experiments.setup_moc ;;
+        CURL_HOME="$PWD/configs/setup" "$py" -m experiments.setup_moc ;;
     test) "$py" -m unittest discover -s tests "$@" ;;
     preprocess) "$py" -m experiments.prepare_benchmarks "$@" ;;
     train)

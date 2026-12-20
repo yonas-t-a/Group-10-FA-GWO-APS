@@ -2,25 +2,25 @@
 
 Each source retains its own terms. This repository grants no additional rights to the underlying data. The [source manifest](metadata/phase3.json) records the versions, original filenames, favorable labels and SHA-256 digests used for the experiments.
 
-## Official downloads
+## Included files and official sources
 
-The four fitted COMPAS and Give Me Some Credit pipelines are included in [models](../models/release-manifest.csv). To run the experiments, obtain both raw inputs from their publishers. To analyze the [published results](../results/README.md), neither download is needed.
+The raw COMPAS CSV and Give Me Some Credit ZIP are included in `data/raw/` alongside the UCI inputs. All eight frozen pipelines are listed in the [model manifest](../models/release-manifest.csv). Verify the existing files offline with `python data/download.py --check`. The [published analysis](../results/README.md) runs independently of these inputs.
 
 ### COMPAS
 
-Credit ProPublica for the data and analysis accompanying [Machine Bias](https://www.propublica.org/article/machine-bias-risk-assessments-in-criminal-sentencing). See its [methodology](https://www.propublica.org/article/how-we-analyzed-the-compas-recidivism-algorithm), [source repository](https://github.com/propublica/compas-analysis) and [general data terms](https://projects.propublica.org/datastore/terms/). Those terms restrict republication of complete raw datasets. This project links to the pinned source and does not redistribute the CSV.
+Credit ProPublica for the data and analysis accompanying [Machine Bias](https://www.propublica.org/article/machine-bias-risk-assessments-in-criminal-sentencing). See its [methodology](https://www.propublica.org/article/how-we-analyzed-the-compas-recidivism-algorithm), [source repository](https://github.com/propublica/compas-analysis) and [general data terms](https://projects.propublica.org/datastore/terms/). Check the applicable permissions before sharing the raw dataset.
 
-Download the [original CSV](https://raw.githubusercontent.com/propublica/compas-analysis/bafff5da3f2e45eca6c2d5055faad269defd135a/compas-scores-two-years.csv) as `data/raw/compas-scores-two-years.csv`. It contains personal identifiers. Keep it local. Preprocessing filters the screening cohort, derives age at screening and excludes names and dates from the model inputs.
+The [original CSV](https://raw.githubusercontent.com/propublica/compas-analysis/bafff5da3f2e45eca6c2d5055faad269defd135a/compas-scores-two-years.csv) is stored as `data/raw/compas-scores-two-years.csv`. It contains personal identifiers, including names and dates of birth. Preprocessing filters the screening cohort, derives age at screening and excludes names and dates from the model inputs.
 
 ### Give Me Some Credit
 
-Use the [official Kaggle competition download](https://www.kaggle.com/competitions/GiveMeSomeCredit/data). Review the [competition rules](https://www.kaggle.com/competitions/GiveMeSomeCredit/rules) and [Kaggle terms](https://www.kaggle.com/terms) before downloading. This repository does not assert a separate license for the competition data or redistribute the archive.
+Use the [official Kaggle competition download](https://www.kaggle.com/competitions/GiveMeSomeCredit/data). Review the [competition rules](https://www.kaggle.com/competitions/GiveMeSomeCredit/rules) and [Kaggle terms](https://www.kaggle.com/terms) before using or sharing the data.
 
-Save the original ZIP as `data/raw/GiveMeSomeCredit.zip`. Keep it compressed. The benchmark uses the labeled `cs-training.csv` member, removes invalid age and delinquency codes, and treats absence of serious delinquency as favorable. Repacking the ZIP changes its checksum.
+The original ZIP is stored as `data/raw/GiveMeSomeCredit.zip`. Keep it compressed. The benchmark uses the labeled `cs-training.csv` member, removes invalid age and delinquency codes, and treats absence of serious delinquency as favorable. Repacking the ZIP changes its checksum.
 
-### Download and verify
+### Optional recovery of missing files
 
-Run from the repository root. For automatic Kaggle access, install and authenticate the [official Kaggle CLI](https://github.com/Kaggle/kaggle-cli) and complete any required access steps on the competition page. Never put credentials in this repository. Manual downloads to the paths above also work.
+Run from the repository root. To restore a missing ZIP automatically, install and authenticate the [official Kaggle CLI](https://github.com/Kaggle/kaggle-cli) and complete any required access steps on the competition page. Never put credentials in this repository. Manual downloads to the paths above also work.
 
 ```bash
 python data/download.py --dataset compas
@@ -32,7 +32,7 @@ python data/download.py --check
 
 Running `python data/download.py` without arguments fetches both missing inputs. Existing files are verified in place. A mismatch stops preparation. Compare the source version against the manifest before proceeding.
 
-## Included data and attribution
+## Other data and attribution
 
 | Dataset | Source and terms | Processing |
 |---|---|---|

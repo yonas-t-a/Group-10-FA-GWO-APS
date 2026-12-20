@@ -140,6 +140,20 @@ def summaries(ds, frame, split, counts, models):
     return summary, performance
 
 
+def validation_scores(name, observed):
+    """Retain the frozen CSV precision after checking locally computed probabilities."""
+    saved = pd.read_csv(
+        ROOT / "configs/publication/validation_probabilities.csv",
+        float_precision="round_trip",
+    )
+    reference = saved.loc[saved.dataset.eq(name), observed.columns].to_numpy()
+    require(reference.shape == observed.shape, "Validation cohort size changed")
+    require((observed.to_numpy() < 0.5).all(), "Validation classification changed")
+    # BLAS implementations can differ in the last digits of a dot product.
+    np.testing.assert_allclose(observed.to_numpy(), reference, rtol=0, atol=1e-12)
+    return reference
+
+
 def prepare(name):
     verify([name])
     frame = records(name)
@@ -159,7 +173,9 @@ def prepare(name):
         )
         fields = list(ds.g.names)
         if cohort == "development":
-            fields.extend(f"{f}_probability_favorable" for f in models)
+            scores = [f"{f}_probability_favorable" for f in models]
+            facts[scores] = validation_scores(name, facts[scores])
+            fields.extend(scores)
         facts[fields].to_csv(dest / f"{output}.csv")
     atomic(
         dest / "schema.json",
@@ -178,8 +194,10 @@ if __name__ == "__main__":
         prepare(args.dataset)
     else:
         summaries_by_dataset, scores = zip(*(prepare(name) for name in COUNTS))
-        save_csv(pd.DataFrame(summaries_by_dataset), RESULTS / "tables/Datasets.csv")
+        # Local summaries lack the historical validation and timing columns.
+        base = ROOT / "inputs" if (RESULTS / "SHA256SUMS").exists() else RESULTS
+        save_csv(pd.DataFrame(summaries_by_dataset), base / "tables/Datasets.csv")
         save_csv(
             pd.DataFrame([r for pair in scores for r in pair]),
-            RESULTS / "tables/Predictive_models.csv",
+            base / "tables/Predictive_models.csv",
         )

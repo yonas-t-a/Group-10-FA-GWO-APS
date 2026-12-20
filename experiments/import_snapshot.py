@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from experiments.verify import digest
 from experiments.phase5 import CAP, COUNTS, FULL, QUALITY, require
 from experiments.report_data import (
     NAMES,
@@ -23,7 +24,41 @@ def read(path):
     return pd.read_csv(path, float_precision="round_trip", low_memory=False)
 
 
-def validate(frame, stage):
+def published_snapshot():
+    """Only the complete, checksummed release may use publication case labels."""
+    manifest = RESULTS / "SHA256SUMS"
+    if not manifest.is_file():
+        return False
+    hashes = {}
+    for line in manifest.read_text().splitlines():
+        checksum, name = line.split("  ", 1)
+        hashes[RESULTS / name] = checksum
+
+    matches = set()
+    for stage in NAMES:
+        for block in blocks(stage):
+            path = filename(stage, *block)
+            require(path.is_file(), f"Missing results file: {path.name}")
+            matches.add(digest(path) == hashes.get(path))
+            require(
+                len(matches) == 1,
+                "Mixed or modified publication files. Use a separate clean checkout.",
+            )
+    if matches != {True}:
+        return False
+    inputs = [RESULTS / "statistics" / name for name in NAMES.values()]
+    inputs.extend(
+        RESULTS / "tables" / name for name in ("Datasets.csv", "Predictive_models.csv")
+    )
+    for path in inputs:
+        require(
+            path.is_file() and digest(path) == hashes.get(path),
+            f"Missing or modified publication table: {path.name}",
+        )
+    return True
+
+
+def validate(frame, stage, *, published=False):
     require(
         list(frame) == columns(stage) and frame.trial_id.is_unique,
         "Schema or duplicate ID",
@@ -53,11 +88,17 @@ def validate(frame, stage):
     )
     for name, count in COUNTS.items():
         people = frame.loc[frame.dataset.eq(name), "instance_id"].unique()
-        digest = hashlib.sha256("\n".join(sorted(people)).encode()).hexdigest()
-        require(
-            len(people) == count and digest == RELEASE["cohorts"][name],
-            "Unexpected factuals",
-        )
+        if published:
+            expected_labels = {f"case-{i:03}" for i in range(1, count + 1)}
+            require(
+                set(people) == expected_labels, f"Unexpected case labels for {name}"
+            )
+        else:
+            checksum = hashlib.sha256("\n".join(sorted(people)).encode()).hexdigest()
+            require(
+                len(people) == count and checksum == RELEASE["cohorts"][name],
+                f"Unexpected original factuals for {name}",
+            )
     groups = frame.groupby(["dataset", "classifier", "method", "seed"], dropna=False)
     expected = set(blocks(stage))
     verified = {}
@@ -86,10 +127,15 @@ def validate(frame, stage):
 
 
 def collect(source=None):
+    published = source is None and published_snapshot()
+    if published:
+        print("Replaying verified publication files with dataset-local case labels.")
     tables = {}
     grouped = {}
     for stage, name in NAMES.items():
-        if source:
+        if published:
+            frame = read(RESULTS / "statistics" / name)
+        elif source:
             frame = read(source / name)
         else:
             parts = []
@@ -108,7 +154,7 @@ def collect(source=None):
                 )
                 parts.append(part)
             frame = pd.concat(parts, ignore_index=True)
-        grouped[stage] = validate(frame, stage)
+        grouped[stage] = validate(frame, stage, published=published)
         tables[stage] = frame
     main, ablation = tables["main"], tables["ablation"]
     controls = main[main.method.eq(FULL) & main.seed.isin(RELEASE["ablation_seeds"])]
@@ -123,7 +169,8 @@ def collect(source=None):
         if source:
             for block, part in grouped[stage].items():
                 save_csv(part, filename(stage, *block))
-        save_csv(frame, RESULTS / "statistics" / NAMES[stage])
+        if not published:
+            save_csv(frame, RESULTS / "statistics" / NAMES[stage])
         print(stage, len(frame), "records verified in", len(grouped[stage]), "blocks")
     print(len(controls), "identical controls reused")
 

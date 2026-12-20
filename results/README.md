@@ -26,13 +26,11 @@ Run these commands from the repository root in a working copy after installing t
 ```bash
 python -m pip install -r requirements-report.txt
 (cd results && sha256sum -c --quiet SHA256SUMS)
-python -m experiments.reporting.statistics_final
-./reproduce.sh tables
-./reproduce.sh figures
+./reproduce.sh report
 ```
 
-The commands use the published combined CSVs and require no raw data, fitted models or new experiments. The dataset, classifier, configuration and MOC duration tables are archived inputs.
+The commands verify all 1,448 per-seed and deterministic files and both combined CSVs and require no raw data, fitted models or new experiments. The dataset, classifier, configuration and MOC duration tables are archived inputs.
 
-The publication uses dataset-local case labels and corresponding trial keys. Join cases using both dataset and instance_id. Labels preserve pairing across methods, classifiers, seeds and analyses. The public files omit source record IDs, the lookup between labels and source rows, feature vectors, model binaries and checkpoints. The archive audit describes the original campaign. SHA256SUMS covers this release.
+The publication uses dataset-local case labels and corresponding trial keys. Join cases using both dataset and instance_id. Labels preserve pairing across methods, classifiers, seeds and analyses. The trial CSVs omit source record IDs, the lookup between labels and source rows, feature vectors, model binaries and checkpoints. The archive audit describes the original campaign. SHA256SUMS covers this release.
 
-The root export, statistics and report commands validate original cohort identities. Use those commands only with the authorized original records in a separate working copy. Use the commands above for this publication snapshot.
+For new runs or an original archive, use a separate working copy. The `statistics` and `report` commands recognize the checksummed publication snapshot automatically. For local results, they require complete files with the original cohort identities. Mixing the two sets will fail validation.
