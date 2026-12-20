@@ -1,0 +1,37 @@
+{
+  "campaign": "b5246621ccd225637b87657d4f7d05e00a5017cf098c3d5838cc805dfc054ac5",
+  "manifest": "d8f75461d3a975804b9a566caa35783b71e2da1a546d773a39a5ac9c140396b6",
+  "certificates": [
+    {
+      "method": "FA-GWO-APS",
+      "files": 18,
+      "completed": 9360,
+      "verified": true
+    },
+    {
+      "method": "NICE",
+      "files": 18,
+      "completed": 312,
+      "verified": true
+    },
+    {
+      "method": "DiCE-G",
+      "files": 18,
+      "completed": 9360,
+      "verified": true
+    },
+    {
+      "method": "Wachter",
+      "files": 18,
+      "completed": 9360,
+      "verified": true
+    },
+    {
+      "method": "MOC",
+      "files": 23,
+      "completed": 9360,
+      "verified": true
+    }
+  ],
+  "merged_sha256": "4fc04bf65c13b8cf5af056daefaef6941166ad09a55c1a220f6bad0cff70f99b"
+}

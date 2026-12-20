@@ -1,0 +1,12 @@
+metric,+,=,−,NA
+changed,15,8,0,1
+generation_s,5,0,19,0
+gower,16,7,0,1
+knn,5,13,5,1
+lof,9,14,0,1
+mad,15,6,2,1
+minimal_pct,11,12,0,1
+queries,8,0,16,0
+satisfaction_pct,3,21,0,0
+success_pct,3,21,0,0
+validity_pct,0,23,1,0

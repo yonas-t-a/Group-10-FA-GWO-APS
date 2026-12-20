@@ -1,0 +1,31 @@
+dataset,classifier,method,queries,generation_s,condition
+adult,lr,DiCE-G,1060.5549999999998,1.1656190990633333,Adult Income LR
+adult,lr,FA-GWO-APS,6000.0,75.1339163394575,Adult Income LR
+adult,lr,MOC,2214.4408333333336,169.2364661255,Adult Income LR
+adult,lr,NICE,1021.65,0.1923509386749891,Adult Income LR
+adult,lr,Wachter,7442.645000000001,6.344947573197501,Adult Income LR
+adult,mlp,DiCE-G,1133.415,2.3662762793433334,Adult Income MLP
+adult,mlp,FA-GWO-APS,6000.0,74.08422956633416,Adult Income MLP
+adult,mlp,MOC,2210.264166666667,172.99803275414837,Adult Income MLP
+adult,mlp,NICE,1020.675,0.1821049795750049,Adult Income MLP
+adult,mlp,Wachter,7098.5925,6.030813840965,Adult Income MLP
+german_credit,lr,DiCE-G,803.6638888888891,2.1226476503870373,South German Credit LR
+german_credit,lr,FA-GWO-APS,6000.031481481482,85.37878746259538,South German Credit LR
+german_credit,lr,MOC,2582.422222222222,233.95657772912503,South German Credit LR
+german_credit,lr,NICE,711.8888888888889,0.1715206759166613,South German Credit LR
+german_credit,lr,Wachter,7476.817592592592,7.510868164087965,South German Credit LR
+german_credit,mlp,DiCE-G,756.0944444444443,1.3413619517694455,South German Credit MLP
+german_credit,mlp,FA-GWO-APS,6000.061111111112,85.70133965174257,South German Credit MLP
+german_credit,mlp,MOC,2581.7212962962963,229.45235755630367,South German Credit MLP
+german_credit,mlp,NICE,711.5277777777778,0.1618367698888939,South German Credit MLP
+german_credit,mlp,Wachter,7476.030555555554,7.492683937036114,South German Credit MLP
+give_me_some_credit,lr,DiCE-G,1202.0108333333335,3.747651811194999,GiveMeSomeCredit LR
+give_me_some_credit,lr,FA-GWO-APS,515.8433333333334,147.35289275466835,GiveMeSomeCredit LR
+give_me_some_credit,lr,MOC,1764.1750000000002,121.29069893122332,GiveMeSomeCredit LR
+give_me_some_credit,lr,NICE,1032.775,0.2448073917500046,GiveMeSomeCredit LR
+give_me_some_credit,lr,Wachter,899.5008333333335,2.4418871142500023,GiveMeSomeCredit LR
+give_me_some_credit,mlp,DiCE-G,1040.5399999999995,0.6270484419683311,GiveMeSomeCredit MLP
+give_me_some_credit,mlp,FA-GWO-APS,4810.56,80.77249705697334,GiveMeSomeCredit MLP
+give_me_some_credit,mlp,MOC,1756.71,123.01984735760333,GiveMeSomeCredit MLP
+give_me_some_credit,mlp,NICE,1033.05,0.2268947429750092,GiveMeSomeCredit MLP
+give_me_some_credit,mlp,Wachter,1325.0675,3.542131335165008,GiveMeSomeCredit MLP
