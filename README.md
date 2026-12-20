@@ -9,6 +9,8 @@ configs/
   final/                     Frozen settings and four ablation variants
   main.json, ablation.json   Historical dependencies of the frozen source
 data/
+  COPYRIGHT.md               Attribution, access terms and official downloads
+  download.py                Fetch and verify external inputs
   metadata/                  Source provenance and feature rules
   raw/                       Benchmark inputs
   processed/                 Archived preprocessing artifacts
@@ -57,20 +59,15 @@ python3 -m venv .venv
 ./reproduce.sh full --sample
 ```
 
-Verification reports any locally supplied pipelines still missing. Setup installs the pinned upstream code and R library into `.upstream/`. The sample exercises all four variants on synthetic inputs.
+Verification checks all eight frozen LR and MLP pipelines. No refitting is required. Setup installs the pinned upstream code and R library into `.upstream/`. The sample exercises all four variants on synthetic inputs.
 
 ### Prepare the frozen inputs
 
-For all four datasets, supply the authorized files below. Check their hashes against `data/metadata/phase3.json` and `models/release-manifest.csv`. Only load trusted model artifacts.
-
-```text
-data/raw/compas-scores-two-years.csv
-data/raw/GiveMeSomeCredit.zip
-models/compas/{lr,mlp}/model.joblib
-models/give_me_some_credit/{lr,mlp}/model.joblib
-```
+Review [dataset copyright and official downloads](data/COPYRIGHT.md). For Give Me Some Credit, authenticate the Kaggle CLI or place the original ZIP in `data/raw/` as described there. Only load trusted model artifacts.
 
 ```bash
+python data/download.py                    # download missing COMPAS and Give Me Some Credit data
+python data/download.py --check            # verify both raw files offline
 ./reproduce.sh preprocess --dataset adult   # one dataset
 ./reproduce.sh preprocess                   # all four, plus dataset and classifier tables
 ./reproduce.sh train --jobs 3               # optional independent refits in models/refit/
