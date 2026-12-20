@@ -25,14 +25,13 @@ case "$command_name" in
     main|ablation) "$py" -m experiments.run "$command_name" "$@" ;;
     full) "$py" -m experiments.full "$@" ;;
     export) "$py" -m experiments.import_snapshot "${1:?Supply the archive statistics directory}" ;;
-    statistics|report)
+    statistics|tables|report)
         "$py" -m experiments.import_snapshot
         "$py" -m experiments.reporting.statistics_final
         if [[ "$command_name" == report ]]; then
-            "$py" -m experiments.build_tables
             "$py" -m experiments.build_figures
+            echo "Report complete. See results/statistics/, results/tables/ and results/figures/."
         fi ;;
-    tables) "$py" -m experiments.build_tables ;;
     figures) "$py" -m experiments.build_figures ;;
     *) echo 'See README.md for commands.' >&2; exit 2 ;;
 esac
