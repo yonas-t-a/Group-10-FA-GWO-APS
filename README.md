@@ -115,3 +115,15 @@ The [experiment configuration](configs/publication.json), [ablation variants](co
 | `./reproduce.sh train --jobs 3` | Optionally refit models under `models/refit/`. The frozen pipelines remain unchanged. |
 
 If the report detects mixed or modified trial files, use a clean clone for published replay. For a complete archive with original factual IDs, run `./reproduce.sh export /path/to/statistics-directory` and then `./reproduce.sh report` in a separate clone.
+
+## Group 10 members
+
+| No. | Full student name | Student ID |
+|---:|---|---|
+| 1 | Lamesgin Desalegn | UGR/0690/15 |
+| 2 | Natnael Endale | UGR/5583/15 |
+| 3 | Ruth Ambaw | UGR/8802/15 |
+| 4 | Yitbarek Alemu | UGR/7554/15 |
+| 5 | Yonas Tessema | ATR/0419/14 |
+
+**Designated submitter** — Yonas Tessema
