@@ -52,10 +52,12 @@
   ],
   "methods": [
     "FA-GWO-APS",
-    "NICE",
-    "DiCE-G",
     "Wachter",
-    "MOC"
+    "DiCE-G",
+    "NICE",
+    "MOC",
+    "AIME-PSO-Adapted",
+    "MCCE"
   ],
   "deterministic": [
     "NICE"
@@ -77,5 +79,14 @@
     "german_credit": "45522e0c53f9025b80e3abcc12d738d3d0ea3ed73af1dd8ecca31ae859d8e62b",
     "compas": "8d15d95e7f3eb6b960dd4f895e6eff611cd8152dc879a394ac26b3132057d708",
     "give_me_some_credit": "e5d3fa3b2cdc38e70abf61538f1c79842a64bfe9d173c30e91ff929b0359b8d5"
+  },
+  "controlled": {
+    "stage1": 6000,
+    "stage2": 1500,
+    "policy": "equal-v1-local-linear-reheat",
+    "shared": [
+      "FA-GWO-APS-NoPrune",
+      "FA-GWO-APS"
+    ]
   }
 }

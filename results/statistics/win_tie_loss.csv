@@ -1,0 +1,12 @@
+metric,Win,Tie,Loss,NT
+changed,22,11,0,3
+generation_s,5,0,31,0
+gower,24,8,1,3
+knn,6,18,9,3
+lof,9,22,2,3
+mad,24,7,2,3
+minimal_pct,19,14,0,3
+queries,10,0,26,0
+satisfaction_pct,3,33,0,0
+success_pct,8,28,0,0
+validity_pct,5,30,1,0

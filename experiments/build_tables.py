@@ -1,6 +1,6 @@
 """Compatibility helper for the frozen src.evaluation.matched module."""
 
-from experiments.reporting.portable_stats import signed_ranks
+from src.evaluation.protocol_stats import signed_ranks
 
 
 def paired_stats(left, right):

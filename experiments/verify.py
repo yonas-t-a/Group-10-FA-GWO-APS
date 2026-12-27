@@ -4,7 +4,9 @@ import csv
 import hashlib
 from pathlib import Path
 
-from experiments.phase5 import CAP, COUNTS, ORDER, ROOT, key, read, require
+from experiments.controlled.engine import POLICY, NO, FULL
+from src.algorithms.weighted.config import Settings
+from experiments.phase5 import CAP, COUNTS, ROOT, key, read, require
 from experiments.phase6.core import PROTOCOL, SEEDS, audit_configuration
 
 RELEASE = read(ROOT / "configs/publication.json")
@@ -22,6 +24,18 @@ def check(path, expected):
 
 def verify(datasets=(), *, prepared=False):
     audit_configuration()
+    timing = read(ROOT / "configs/runtime.json")
+    stages = RELEASE["controlled"]
+    require(
+        stages == dict(stage1=6000, stage2=1500, policy=POLICY, shared=[NO, FULL])
+        and Settings.load().limits(True)
+        == dict(search=stages["stage1"], refine=stages["stage2"])
+        and timing["budget"] == CAP
+        and timing["protocol_hash"] == key(PROTOCOL)
+        and key(read(ROOT / "configs/final/aime_pso.json"))
+        == timing["config_ids"]["AIME-PSO-Adapted"],
+        "Controlled budget or baseline mismatch",
+    )
     require(
         key({k: v for k, v in FREEZE.items() if k != "id"}) == FREEZE["id"]
         and key(PROTOCOL) == RELEASE["protocol_id"],
@@ -30,7 +44,8 @@ def verify(datasets=(), *, prepared=False):
     require(
         RELEASE["counts"] == COUNTS
         and RELEASE["budget"] == CAP
-        and RELEASE["methods"] == list(ORDER)
+        and RELEASE["methods"]
+        == [FULL, "Wachter", "DiCE-G", "NICE", "MOC", "AIME-PSO-Adapted", "MCCE"]
         and RELEASE["models"] == ["lr", "mlp"]
         and RELEASE["deterministic"] == ["NICE"]
         and RELEASE["main_seeds"] == SEEDS
@@ -78,6 +93,10 @@ def verify(datasets=(), *, prepared=False):
 
 if __name__ == "__main__":
     absent = verify()
+    from experiments.import_snapshot import check_inputs
+
+    check_inputs()
+    print("Published trial checksums verified.")
     print(f"Release checks passed. Verified {8 - len(absent)}/8 frozen models.")
     for path in absent:
         print("Supply locally before execution:", path)

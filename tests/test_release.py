@@ -10,11 +10,11 @@ import joblib
 import numpy as np
 import pandas as pd
 
-from experiments import import_snapshot, report_data, run
+from experiments import import_snapshot, run
 from experiments.prepare_benchmarks import validation_scores
 from experiments.full import plan
 from experiments.report_data import FULL, assignment, blocks, filename
-from experiments.reporting.portable_stats import matched_values, signed_ranks
+from src.evaluation.protocol_stats import matched_values, signed_ranks
 from experiments.verify import RELEASE, verify
 from src.preprocessing.benchmarks import DATA, NEW, ROOT, memberships, records
 
@@ -75,11 +75,11 @@ class ReleaseTests(unittest.TestCase):
                     )
 
     def test_plan(self):
-        self.assertEqual(plan(), {"main": (37752, 0), "ablation": (18720, 4680)})
+        self.assertEqual(plan(), {"main": (56472, 0), "ablation": (18720, 3480)})
         paths = {
             filename(stage, *b) for stage in ("main", "ablation") for b in blocks(stage)
         }
-        self.assertEqual(len(paths), 1448)
+        self.assertEqual(len(paths), 1928)
         self.assertEqual(sum("nice-deterministic" in p.name for p in paths), 8)
 
     def test_seed_policy(self):
@@ -124,47 +124,15 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(result["n"], 2)
         self.assertEqual(result["rank_biserial"], 1)
 
-    def test_publication_requires_consistent_files(self):
-        block = ("adult", "lr", FULL, 1)
-        with TemporaryDirectory() as directory:
-            root = Path(directory)
-            with (
-                patch.object(import_snapshot, "RESULTS", root),
-                patch.object(report_data, "RESULTS", root),
-                patch.object(import_snapshot, "blocks", return_value=[block]),
-            ):
-                (root / "statistics").mkdir()
-                files = []
-                for stage, name in report_data.NAMES.items():
-                    (root / stage).mkdir()
-                    files.extend([filename(stage, *block), root / "statistics" / name])
-                main, combined, ablation, _ = files
-                (root / "tables").mkdir()
-                files.extend(
-                    root / "tables" / name
-                    for name in ("Datasets.csv", "Predictive_models.csv")
-                )
-                for path in files:
-                    path.write_text("published")
-                (root / "SHA256SUMS").write_text(
-                    "".join(
-                        f"{import_snapshot.digest(path)}  {path.relative_to(root)}\n"
-                        for path in files
-                    )
-                )
-                self.assertTrue(import_snapshot.published_snapshot())
-                combined.write_text("modified")
-                with self.assertRaisesRegex(ValueError, "publication table"):
-                    import_snapshot.published_snapshot()
-                combined.write_text("published")
-                main.write_text("local")
-                with self.assertRaisesRegex(ValueError, "Mixed"):
-                    import_snapshot.published_snapshot()
-                ablation.write_text("local")
-                self.assertFalse(import_snapshot.published_snapshot())
-                ablation.unlink()
-                with self.assertRaisesRegex(ValueError, "Missing results"):
-                    import_snapshot.published_snapshot()
+    def test_release_input_integrity(self):
+        import_snapshot.check_inputs()
+
+    def test_seven_methods(self):
+        self.assertEqual(len(RELEASE["methods"]), 7)
+        for method in ("AIME-PSO-Adapted", "MCCE"):
+            job = assignment("adult", "lr", "fixture", 0, method, 30)
+            self.assertEqual(job["phase"], "7")
+            self.assertEqual(job["budget"], "7500")
 
     def test_validation_precision(self):
         saved = pd.read_csv(

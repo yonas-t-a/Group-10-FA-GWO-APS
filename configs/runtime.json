@@ -1,0 +1,33 @@
+{
+  "selection_seed": 42,
+  "order_seed": 271828,
+  "official_seed": 1,
+  "reference_seed": 42,
+  "allowed_stages": [
+    1,
+    2
+  ],
+  "budget": 7500,
+  "search": 6000,
+  "restoration": 1500,
+  "threshold": 0.5,
+  "workers": 1,
+  "source": "configs/final/evaluation_protocol.json",
+  "protocol_hash": "d8f347f8820f30ff907ea60446a9e55b1312ff7aed614240e1abd0460688c10b",
+  "config_ids": {
+    "FA-GWO-APS": "370ec9b7ab217c6fc84e8db7df2e505ddfdd86f93322cbb4ac93565516a6ad03",
+    "Wachter": "cb41d3c3b32528ee4e0b6cb9e6ea85fb3035e67010f340410b29b351d63a96c9",
+    "DiCE-G": "95fc29c3fe3ef94f15a29950f37a32b5de81958d8ca774777400f6f2cd286bd3",
+    "NICE": "a2751691f309a9ff3f9ac633248e8daded0537eb0cc07b00227b46132f9f7e0e",
+    "MOC": "f15a239cc65eebacdbf52dca20da830f3919b660f548efff472e053924cbdda2",
+    "AIME-PSO-Adapted": "4a4b81de30b2159d7e9473515ad5ea107905f750a73bf84db1640dfa75da08f5",
+    "MCCE": "0e2f881a6e1e9f9a951e80aab9dd52b1f3db806c6a0ec4abef1ef96438b98cf6"
+  },
+  "bootstrap": 10000,
+  "bootstrap_seed": 42,
+  "alpha": 0.05,
+  "timing": "Frozen perf_counter generation interval. For COMPAS also time the immutable-field predicate.",
+  "warmup": "First Adult LR development factual, one native invocation of each method. Repeat NICE for determinism. One COMPAS development check.",
+  "load_policy": "Require AC, >=1 GiB available, idle >=70% and no large collector transfer before dispatch. Quarantine suspend, AC loss, transfer, substantial swap or background contention.",
+  "nice": "Unseeded timing repeat in stage 2"
+}

@@ -1,0 +1,29 @@
+{
+  "source": "Nakanishi et al. 2025, 10.1109/ACCESS.2025.3644317, paper reproduction v1",
+  "particles": 40,
+  "iterations": 300,
+  "inertia": [
+    0.9,
+    0.4
+  ],
+  "cognitive": 1.7,
+  "social": 1.7,
+  "position_sd": 0.1,
+  "velocity_sd": 0.05,
+  "max_restarts": 2,
+  "stagnation": 30,
+  "collapse_tolerance": 1e-08,
+  "ridge": 1e-06,
+  "epsilon": 1e-06,
+  "distance": 1.0,
+  "hinge": 32.0,
+  "penalties": {
+    "bounds": 8,
+    "immutable": 16,
+    "discrete": 12,
+    "monotone": 4
+  },
+  "representation": "training min-max and full one-hot, semantic project before scoring",
+  "inverse_reference": "strict.reference, complete training rows only",
+  "selection": "lowest J, including unfavorable incumbents"
+}

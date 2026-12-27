@@ -5,14 +5,15 @@ import argparse
 import pandas as pd
 
 from experiments import moc_duration, phase5
-from experiments.phase6 import core
+from experiments import additional
+from experiments.controlled import runner
 from experiments.report_data import (
     COUNTS,
     RELEASE,
-    RESULTS,
     ROOT,
     assignment,
-    columns,
+    COLUMNS,
+    LOCAL,
     filename,
     methods,
     save_csv,
@@ -25,13 +26,12 @@ from experiments.verify import verify
 def checkpoint(job):
     campaign = RELEASE["reference"]
     path = ROOT / "reproduced" / campaign / (job["trial_id"] + ".json")
-    reduced = job["phase"] == "6"
+    expanded = job["phase"] == "7"
     if path.exists():
         record = phase5.read(path)
-        validate = core.validate if reduced else phase5.verify_record
-        validate(record, job, campaign)
+        phase5.verify_record(record, job, campaign)
     else:
-        execute = core.execute if reduced else moc_duration.execute_job
+        execute = additional.execute if expanded else moc_duration.execute_job
         record = execute(job, campaign)
         atomic(path, record)
     return record["row"]
@@ -42,18 +42,18 @@ def run_block(stage, name, model, method, seed):
         method in methods(stage) and seed in seeds(stage, method),
         "Invalid method or seed",
     )
+    if stage == "ablation":
+        return runner.run_block(name, model, method, seed)
     rows = []
     for i, uid in enumerate(phase5.dataset(name).facts.index):
         job = assignment(name, model, uid, i, method, seed)
         row = checkpoint(job)
-        out = {k: row[k] for k in columns("main")}
+        out = {k: row[k] for k in COLUMNS}
         out["trial_id"] = job["trial_id"]
-        if stage == "ablation":
-            out["restoration_queries"] = row["query_phases"].get("restoration", 0)
         rows.append(out)
-    path = filename(stage, name, model, method, seed)
+    path = filename(stage, name, model, method, seed, LOCAL)
     save_csv(pd.DataFrame(rows), path)
-    print(path.relative_to(RESULTS), len(rows), "verified", flush=True)
+    print(path.relative_to(LOCAL), len(rows), "verified", flush=True)
 
 
 if __name__ == "__main__":

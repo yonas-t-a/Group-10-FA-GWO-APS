@@ -14,7 +14,9 @@ def plan():
     for stage in NAMES:
         total = sum(COUNTS[b[0]] for b in blocks(stage))
         reused = sum(
-            COUNTS[b[0]] for b in blocks(stage) if stage == "ablation" and b[2] == FULL
+            COUNTS[b[0]]
+            for b in blocks(stage)
+            if stage == "ablation" and b[2] == FULL and b[0] != "compas"
         )
         totals[stage] = (total, reused)
     return totals
@@ -31,7 +33,9 @@ def main():
     args = parser.parse_args()
     for stage, (total, reused) in plan().items():
         print(
-            f"{stage}   {total:,} rows including {reused:,} reused controls", flush=True
+            f"{stage}   {total:,} rows"
+            + (f" with {reused:,} shared APS prefixes" if reused else ""),
+            flush=True,
         )
     if args.sample:
         subprocess.run(
@@ -47,8 +51,10 @@ def main():
         verify(COUNTS, prepared=True)
         for stage in NAMES:
             for block in blocks(stage):
+                if stage == "ablation" and block[2] == FULL and block[0] != "compas":
+                    continue  # Both branches were emitted by NoPrune.
                 run_block(stage, *block)
-        subprocess.run([str(ROOT / "reproduce.sh"), "report"], check=True)
+        subprocess.run([str(ROOT / "reproduce.sh"), "report", "--local"], check=True)
 
 
 if __name__ == "__main__":

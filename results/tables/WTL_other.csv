@@ -1,5 +1,7 @@
-other,+,=,−,NA
+other,Win,Tie,Loss,NT
+AIME-PSO-Adapted,27,21,12,6
 DiCE-G,23,29,14,0
+MCCE,21,22,17,6
 MOC,28,32,6,0
 NICE,17,29,14,6
-Wachter,22,35,9,0
+Wachter,19,38,9,0
