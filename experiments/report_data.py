@@ -16,6 +16,17 @@ batch_refused exhausted method structural configuration_id returned verification
 refinement_rows initialization_rows termination validity_pct changed minimal_pct gower mad knn lof
 satisfaction_pct success_pct queries generation_s""".split()
 
+ABLATION_COLUMNS = """dataset classifier instance_id seed cohort stage method prefix_hash
+checkpoint_bytes raw_infeasible projected projection_edits syntax_changed rejected
+feasible_evaluations infeasible_evaluations favorable_feasible restore_attempts
+restore_cached restore_accepted restore_failed restore_refused shortfall_gain
+objective_gain support_gain shortfall_improved objective_improved support_improved
+gwo_draws aps_draws restart_draws initialization_queries gwo_queries aps_queries
+restart_queries restoration_queries unsuccessful contractions retirements expansions
+polls aps_accepted gwo_calls queries hits requested refused proposals generation_s stop
+success_pct validity_pct satisfaction_pct probability changed minimal_pct gower mad
+knn lof objective audit_rows audit_s additional_queries budget structural""".split()
+
 
 def methods(stage):
     return RELEASE["methods"] if stage == "main" else (*METHODS, FULL)

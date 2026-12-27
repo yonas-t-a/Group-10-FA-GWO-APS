@@ -6,7 +6,7 @@ from dataclasses import asdict
 import pandas as pd
 
 from experiments.phase5 import FULL, dataset, identity, key, measure, read, require
-from experiments.report_data import LOCAL, RELEASE, filename, save_csv
+from experiments.report_data import ABLATION_COLUMNS, LOCAL, RELEASE, filename, save_csv
 from experiments.tuning_store import atomic
 from experiments.verify import FILES
 from src.algorithms.weighted.config import Settings
@@ -85,7 +85,11 @@ def run_block(name, model, method, seed):
                     cohort="experimental",
                     method=method,
                     stage="end",
-                    queries=0,
+                    queries=r["queries"],
+                    hits=0,
+                    requested=0,
+                    refused=0,
+                    restoration_queries=0,
                     additional_queries=0,
                     success_pct=0,
                     validity_pct=0,
@@ -97,8 +101,13 @@ def run_block(name, model, method, seed):
         else:
             records.extend(rows(result))
     frame = pd.DataFrame(records).assign(
-        structural=name == "compas", budget=RELEASE["budget"]
+        budget=RELEASE["budget"], structural=name == "compas"
     )
+    if name == "compas":
+        # Structural checks have no search state or conditional quality scores.
+        frame = frame.reindex(columns=ABLATION_COLUMNS)
+    else:
+        frame = frame.loc[:, ABLATION_COLUMNS]
     for arm, group in frame.groupby("method"):
         save_csv(group, filename("ablation", name, model, arm, seed, LOCAL))
     print(name, model, prefix, seed, "verified", flush=True)
